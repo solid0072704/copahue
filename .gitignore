@@ -10,3 +10,6 @@ __pycache__/
 .pytest_cache/
 # Índices locales de grok.py
 storage_vectorial/
+
+# Videos generados (archivos pesados, superan el límite de 100 MB de GitHub)
+videos/*.mp4
