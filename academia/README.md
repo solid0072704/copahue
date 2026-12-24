@@ -228,5 +228,6 @@ academia/
 │   ├── 10_Catalogo.gs       programa inicial, preguntas y lecturas propias
 │   ├── 11_Administradores.gs.example   plantilla de la lista de administradores (la real no se publica)
 │   └── Index / Estilos / App / AccesoDenegado .html   interfaz
-└── tests/                   simulador de Apps Script, pruebas y vista previa
+├── tests/                   simulador de Apps Script, pruebas y vista previa
+└── video_lanzamiento/       video de presentación de la academia (voz, música y escenas; ver su README)
 ```

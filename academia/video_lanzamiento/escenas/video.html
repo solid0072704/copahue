@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TPDV Academy · lanzamiento</title>
+<style>
+@font-face { font-family: Montserrat; font-weight: 600; src: url(assets/montserrat-latin-600-normal.woff2); }
+@font-face { font-family: Montserrat; font-weight: 700; src: url(assets/montserrat-latin-700-normal.woff2); }
+@font-face { font-family: Montserrat; font-weight: 800; src: url(assets/montserrat-latin-800-normal.woff2); }
+@font-face { font-family: Lato; font-weight: 400; src: url(assets/lato-latin-400-normal.woff2); }
+@font-face { font-family: Lato; font-weight: 700; src: url(assets/lato-latin-700-normal.woff2); }
+:root {
+  --primario: #005A82; --secundario: #007264; --acento: #FFB829; --exito: #85B500;
+  --fondo: #F0F8FF; --texto: #1A1A1A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+body { font-family: Lato, sans-serif; color: var(--texto); -webkit-font-smoothing: antialiased; }
+#escenario { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.escena { position: absolute; inset: 0; overflow: hidden; display: none; }
+.oscura { background: radial-gradient(120% 140% at 20% 10%, #0A7AA8 0%, var(--primario) 42%, #00485F 75%, #003E52 100%); color: #fff; }
+.clara { background: linear-gradient(160deg, #FFFFFF 0%, var(--fondo) 55%, #E3F1FB 100%); }
+.burbuja { position: absolute; border-radius: 50%; filter: blur(2px); }
+.capa { position: absolute; will-change: transform, opacity; }
+.semana .capa, .siguientes .capa { position: relative; }
+
+/* Columna de texto de las escenas claras */
+.texto { position: absolute; left: 140px; top: 0; bottom: 0; width: 680px; display: flex; flex-direction: column; justify-content: center; }
+.kicker { display: inline-flex; align-items: center; gap: 16px; font-family: Montserrat; font-weight: 700; font-size: 24px; letter-spacing: .2em; color: var(--secundario); text-transform: uppercase; margin-bottom: 28px; }
+.kicker::before { content: ''; width: 56px; height: 6px; border-radius: 3px; background: var(--acento); }
+.titulo { font-family: Montserrat; font-weight: 800; font-size: 74px; line-height: 1.06; color: var(--primario); letter-spacing: -.01em; }
+.bajada { font-size: 36px; line-height: 1.35; color: #2b3a44; margin-top: 30px; }
+.bajada b { color: var(--secundario); font-weight: 700; }
+.logo-esquina { position: absolute; left: 140px; top: 70px; height: 62px; }
+
+/* Ventana de navegador */
+.ventana { position: absolute; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,58,82,.22), 0 6px 18px rgba(0,58,82,.10); }
+.ventana .barra { height: 46px; background: #EEF4F8; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid #DDE8EF; }
+.ventana .barra i { width: 13px; height: 13px; border-radius: 50%; background: #CBD7E0; display: block; }
+.ventana .barra span { margin-left: 18px; flex: 1; height: 28px; border-radius: 14px; background: #fff; font: 600 15px Montserrat; color: #6b7f8c; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+.ventana .marco { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; overflow: hidden; }
+.ventana .marco img { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; }
+
+/* Tarjetas genéricas */
+.tarjeta { background: #fff; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,58,82,.14), 0 3px 10px rgba(0,58,82,.06); }
+.chip { display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px 16px 18px; border-radius: 40px; background: #fff; box-shadow: 0 14px 34px rgba(0,58,82,.16); font: 700 30px Montserrat; color: var(--primario); }
+.chip .ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+.chip svg { width: 24px; height: 24px; }
+
+/* Escena 3: ruta */
+.semanas { position: absolute; left: 140px; right: 140px; top: 360px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+.semana h4 { font: 800 26px Montserrat; color: var(--primario); letter-spacing: .04em; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.semana h4 em { font-style: normal; width: 42px; height: 42px; border-radius: 50%; background: var(--primario); color: #fff; display: grid; place-items: center; font-size: 22px; }
+.mod { background: #fff; border-radius: 18px; padding: 22px 24px 24px; margin-bottom: 22px; box-shadow: 0 16px 40px rgba(0,58,82,.12); border-top: 8px solid var(--c); min-height: 178px; }
+.mod .area { font: 700 17px Montserrat; letter-spacing: .14em; text-transform: uppercase; color: var(--c); margin-bottom: 10px; }
+.mod .nom { font: 700 25px Montserrat; line-height: 1.25; color: var(--texto); }
+.linea-tiempo { position: absolute; left: 140px; right: 140px; top: 330px; height: 6px; border-radius: 3px; background: #D5E6F1; overflow: hidden; }
+.linea-tiempo div { height: 100%; background: linear-gradient(90deg, var(--primario), var(--secundario)); transform-origin: 0 50%; }
+
+/* Escena 4: mini evaluación */
+.quiz { position: absolute; left: 930px; top: 150px; width: 860px; padding: 44px 50px 48px; }
+.quiz .cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+.etiqueta { font: 700 18px Montserrat; letter-spacing: .14em; text-transform: uppercase; color: var(--secundario); background: #E3F4F1; padding: 10px 16px; border-radius: 10px; }
+.puntos { display: flex; gap: 12px; }
+.puntos b { width: 22px; height: 22px; border-radius: 50%; background: #D5E6F1; display: block; }
+.quiz .preg { font: 700 32px Montserrat; line-height: 1.3; color: var(--texto); margin-bottom: 26px; }
+.opc { display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: 14px; border: 2px solid #DCE7EE; margin-bottom: 14px; font-size: 27px; color: #2b3a44; }
+.opc .r { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #A9BDCB; flex: none; display: grid; place-items: center; }
+.opc .r i { width: 14px; height: 14px; border-radius: 50%; background: var(--primario); display: block; }
+.resultado-mini { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; border-radius: 22px; }
+.resultado-mini .pct { font: 800 120px Montserrat; color: var(--exito); line-height: 1; }
+.resultado-mini .msg { font: 800 44px Montserrat; color: var(--primario); margin-top: 14px; }
+.resultado-mini .det { font-size: 26px; color: #5b6d78; margin-top: 12px; }
+.siguientes { position: absolute; left: 930px; top: 700px; width: 860px; }
+.fila { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 16px; padding: 18px 24px; margin-bottom: 14px; box-shadow: 0 10px 26px rgba(0,58,82,.10); font: 700 25px Montserrat; color: var(--texto); }
+.fila .est { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; position: relative; }
+.fila .est svg { width: 24px; height: 24px; position: absolute; }
+.fila small { display: block; font: 400 19px Lato; color: #6b7f8c; margin-top: 2px; }
+
+/* Escena 6: barra de avance */
+.avance { position: absolute; left: 260px; right: 260px; top: 300px; text-align: center; }
+.avance .lbl { font: 700 26px Montserrat; letter-spacing: .2em; text-transform: uppercase; color: var(--secundario); }
+.avance .num { font: 800 210px Montserrat; color: var(--primario); line-height: 1; margin: 18px 0 34px; font-variant-numeric: tabular-nums; }
+.avance .num sup { font-size: 96px; vertical-align: 0; margin-left: 6px; }
+.riel { height: 44px; border-radius: 22px; background: #D5E6F1; overflow: hidden; box-shadow: inset 0 2px 6px rgba(0,58,82,.12); }
+.riel div { height: 100%; border-radius: 22px; background: linear-gradient(90deg, var(--primario), var(--secundario)); width: 0; }
+.hitos { display: flex; justify-content: space-between; margin-top: 30px; padding: 0 6px; }
+.hito { width: 54px; height: 54px; border-radius: 50%; background: #fff; border: 3px solid #C7D9E5; display: grid; place-items: center; font: 800 22px Montserrat; color: #9bb0bf; }
+.hito svg { width: 26px; height: 26px; }
+.logro { margin-top: 44px; font: 800 44px Montserrat; color: var(--exito); }
+
+/* Escena 7 */
+.insignia { position: absolute; display: flex; align-items: center; gap: 20px; padding: 22px 30px 22px 22px; }
+.insignia .circ { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.insignia .circ svg { width: 34px; height: 34px; }
+.insignia b { display: block; font: 800 28px Montserrat; color: var(--texto); }
+.insignia span { font: 400 22px Lato; color: #5b6d78; }
+
+/* Escena 8 */
+.correo { display: inline-flex; align-items: center; gap: 18px; margin-top: 40px; padding: 22px 34px 22px 24px; border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(0,58,82,.15); font: 700 32px Montserrat; color: var(--primario); }
+.correo .ico { width: 54px; height: 54px; border-radius: 14px; background: var(--primario); display: grid; place-items: center; }
+.correo svg { width: 28px; height: 28px; }
+.nota { margin-top: 22px; font-size: 26px; color: #5b6d78; display: flex; align-items: center; gap: 12px; }
+.nota svg { width: 26px; height: 26px; }
+.telefono { position: absolute; width: 330px; height: 670px; border-radius: 52px; background: #0E1E28; padding: 16px; box-shadow: 0 40px 90px rgba(0,58,82,.30); }
+.telefono .pant { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; position: relative; background: #fff; }
+.telefono .pant img { width: 100%; position: absolute; left: 0; top: 0; }
+.telefono .isla { position: absolute; top: 28px; left: 50%; width: 96px; height: 26px; margin-left: -48px; border-radius: 14px; background: #0E1E28; z-index: 2; }
+
+/* Escenas oscuras */
+.centro { position: absolute; left: 0; right: 0; text-align: center; }
+.marca-grande { font: 800 132px Montserrat; letter-spacing: -.015em; color: #fff; }
+.marca-grande span { color: var(--acento); }
+.sub-oscura { font: 400 42px Lato; color: rgba(255,255,255,.92); }
+.sub-oscura b { font-weight: 700; color: #fff; }
+.raya { height: 8px; border-radius: 4px; background: var(--acento); margin: 0 auto; transform-origin: 50% 50%; }
+.lema { font: 700 56px Montserrat; color: #fff; }
+.lema span { color: var(--acento); }
+#negro { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="escenario">
+
+  <!-- 1 · Presentación -->
+  <section class="escena oscura" id="e1">
+    <div class="burbuja capa" data-b="1" style="width:900px;height:900px;left:-260px;top:-380px;background:radial-gradient(circle, rgba(255,184,41,.20), rgba(255,184,41,0) 65%)"></div>
+    <div class="burbuja capa" data-b="2" style="width:1100px;height:1100px;right:-380px;bottom:-560px;background:radial-gradient(circle, rgba(133,181,0,.22), rgba(133,181,0,0) 65%)"></div>
+    <div class="burbuja capa" data-b="3" style="width:700px;height:700px;right:180px;top:-300px;background:radial-gradient(circle, rgba(255,255,255,.10), rgba(255,255,255,0) 65%)"></div>
+    <img class="capa" id="e1-logo" src="assets/logo_vertical_blanco.png" style="left:783px;top:330px;width:354px;">
+    <div class="centro capa" id="e1-kicker" style="top:180px;font:700 26px Montserrat;letter-spacing:.32em;color:var(--acento)">TE PRESENTAMOS</div>
+    <div class="centro capa" id="e1-marca" style="top:420px"><div class="marca-grande">TPDV <span>Academy</span></div></div>
+    <div class="capa" id="e1-raya" style="left:810px;top:600px;width:300px"><div class="raya"></div></div>
+    <div class="centro capa" id="e1-sub" style="top:650px"><div class="sub-oscura">La nueva plataforma de <b>inducción</b> de Tu Proyecto de Vida</div></div>
+    <div class="centro capa" id="e1-sub2" style="top:730px"><div class="sub-oscura" style="font-size:34px;opacity:.8">para quienes se suman a nuestro equipo</div></div>
+  </section>
+
+  <!-- 2 · Todo en un solo lugar -->
+  <section class="escena clara" id="e2">
+    <div class="burbuja capa" data-b="1" style="width:900px;height:900px;right:-300px;top:-420px;background:radial-gradient(circle, rgba(0,114,100,.10), rgba(0,114,100,0) 65%)"></div>
+    <img class="logo-esquina capa" id="e2-logo" src="assets/logo_color.png">
+    <div class="texto">
+      <div class="capa" id="e2-k" style="position:relative"><div class="kicker">Todo en un solo lugar</div></div>
+      <div class="capa titulo" id="e2-t" style="position:relative">Lo que necesitas para empezar</div>
+      <div style="position:relative;margin-top:40px;height:250px">
+        <div class="capa chip" id="e2-c1" style="left:0;top:0"><div class="ico" style="background:#E3EEF5"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#005A82"/></svg></div>Videos</div>
+        <div class="capa chip" id="e2-c2" style="left:220px;top:0"><div class="ico" style="background:#E3F4F1"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="#007264" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12h8M9 16h8" stroke="#007264" stroke-width="2.2" stroke-linecap="round"/></svg></div>Guías</div>
+        <div class="capa chip" id="e2-c3" style="left:0;top:110px"><div class="ico" style="background:#FFF3D6"><svg viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L12 17.8 8.2 21 3 15.8 6.2 12l7.4-7.4" fill="none" stroke="#C98A00" stroke-width="2.2" stroke-linejoin="round"/></svg></div>Herramientas</div>
+      </div>
+      <div class="capa bajada" id="e2-b" style="position:relative;margin-top:0">Ordenados <b>paso a paso</b>, en tu propia ruta.</div>
+    </div>
+    <div class="ventana capa" id="e2-v" style="left:880px;top:150px;width:930px;height:780px">
+      <div class="barra"><i></i><i></i><i></i><span>TPDV Academy · Mi ruta</span></div>
+      <div class="marco"><img id="e2-img" src="assets/01_mi_ruta.png"></div>
+    </div>
+  </section>
+
+  <!-- 3 · La ruta -->
+  <section class="escena clara" id="e3">
+    <div class="burbuja capa" data-b="1" style="width:1000px;height:1000px;left:-420px;bottom:-560px;background:radial-gradient(circle, rgba(255,184,41,.14), rgba(255,184,41,0) 65%)"></div>
+    <div class="capa" id="e3-k" style="left:140px;top:120px"><div class="kicker">Tu ruta de inducción</div></div>
+    <div class="capa titulo" id="e3-t" style="left:140px;top:178px;font-size:80px"><span id="e3-n1">8 módulos</span> <span style="color:var(--acento)">·</span> <span id="e3-n2">4 semanas</span></div>
+    <div class="linea-tiempo capa" id="e3-lt"><div id="e3-ltb"></div></div>
+    <div class="semanas">
+      <div class="semana"><h4 class="capa" data-s="1"><em>1</em>Semana 1</h4>
+        <div class="mod capa" data-m="ind" style="--c:#005A82"><div class="area">Inducción</div><div class="nom">Te damos la bienvenida a Tu Proyecto de Vida</div></div>
+        <div class="mod capa" data-m="ven" style="--c:#007264"><div class="area">Ventas</div><div class="nom">Ventas I: fundamentos, proyectos y HubSpot básico</div></div></div>
+      <div class="semana"><h4 class="capa" data-s="2"><em>2</em>Semana 2</h4>
+        <div class="mod capa" data-m="ven" style="--c:#007264"><div class="area">Ventas</div><div class="nom">Ventas II: seguimiento, guiones y cierre</div></div>
+        <div class="mod capa" data-m="mkt" style="--c:#D99400"><div class="area">Marketing</div><div class="nom">Marketing I: leads, canales y portafolio</div></div></div>
+      <div class="semana"><h4 class="capa" data-s="3"><em>3</em>Semana 3</h4>
+        <div class="mod capa" data-m="mkt" style="--c:#D99400"><div class="area">Marketing</div><div class="nom">Marketing II: contenido para ventas y CRM</div></div>
+        <div class="mod capa" data-m="leg" style="--c:#5E8A00"><div class="area">Legal y escrituración</div><div class="nom">Legal I: fundamentos legales de la parcelación</div></div></div>
+      <div class="semana"><h4 class="capa" data-s="4"><em>4</em>Semana 4</h4>
+        <div class="mod capa" data-m="leg" style="--c:#5E8A00"><div class="area">Legal y escrituración</div><div class="nom">Legal II: documentos de venta y preguntas frecuentes</div></div>
+        <div class="mod capa" data-m="fin" style="--c:#1A1A1A"><div class="area">Evaluación final</div><div class="nom">Simulación comercial completa</div></div></div>
+    </div>
+  </section>
+
+  <!-- 4 · Mini evaluación por video -->
+  <section class="escena clara" id="e4">
+    <div class="burbuja capa" data-b="1" style="width:900px;height:900px;right:-360px;bottom:-460px;background:radial-gradient(circle, rgba(133,181,0,.14), rgba(133,181,0,0) 65%)"></div>
+    <img class="logo-esquina capa" src="assets/logo_color.png">
+    <div class="texto">
+      <div class="capa" id="e4-k" style="position:relative"><div class="kicker">Mini evaluación</div></div>
+      <div class="capa titulo" id="e4-t" style="position:relative">Cada video, <span style="color:var(--secundario)">4&nbsp;preguntas</span></div>
+      <div class="capa bajada" id="e4-b" style="position:relative">Cuando la apruebas, <b>se abre lo que sigue</b>.</div>
+    </div>
+    <div class="quiz tarjeta capa" id="e4-q">
+      <div class="cab"><div class="etiqueta">Mini evaluación · HubSpot 1</div><div class="puntos"><b data-p="1"></b><b data-p="2"></b><b data-p="3"></b><b data-p="4"></b></div></div>
+      <div class="preg" id="e4-preg">En HubSpot, ¿para qué sirve visualizar el embudo de ventas?</div>
+      <div class="opc" data-o="1"><div class="r"></div>Para ver los precios de cada proyecto</div>
+      <div class="opc" data-o="2"><div class="r"><i></i></div>Para saber en qué etapa está cada cliente</div>
+      <div class="opc" data-o="3"><div class="r"></div>Para enviar campañas masivas</div>
+      <div class="resultado-mini capa" id="e4-res"><div class="pct" id="e4-pct">100%</div><div class="msg">¡Aprobaste la mini evaluación!</div><div class="det">Lección completada</div></div>
+    </div>
+    <div class="siguientes">
+      <div class="fila capa" data-f="1"><div class="est" data-est="1"></div><div>Manual del proceso del asesor<small>Documento</small></div></div>
+      <div class="fila capa" data-f="2"><div class="est" data-est="2"></div><div>HubSpot 2 · Registro de clientes<small>Video · mini evaluación</small></div></div>
+    </div>
+  </section>
+
+  <!-- 5 · Evaluación final de módulo -->
+  <section class="escena clara" id="e5">
+    <div class="burbuja capa" data-b="1" style="width:1000px;height:1000px;left:-400px;top:-500px;background:radial-gradient(circle, rgba(0,90,130,.10), rgba(0,90,130,0) 65%)"></div>
+    <img class="logo-esquina capa" src="assets/logo_color.png">
+    <div class="texto">
+      <div class="capa" id="e5-k" style="position:relative"><div class="kicker">Evaluación final</div></div>
+      <div class="capa titulo" id="e5-t" style="position:relative">Cada módulo cierra con una evaluación final</div>
+      <div class="capa bajada" id="e5-b" style="position:relative">Avanzas con seguridad, <b>sin saltarte nada</b>.</div>
+    </div>
+    <div class="ventana capa" id="e5-v" style="left:900px;top:170px;width:910px;height:640px">
+      <div class="barra"><i></i><i></i><i></i><span>TPDV Academy · Evaluación final</span></div>
+      <div class="marco"><img id="e5-img" src="assets/06_resultado.png"></div>
+    </div>
+    <div class="insignia tarjeta capa" id="e5-ins" style="left:1180px;top:800px">
+      <div class="circ" style="background:var(--exito)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><b>Módulo completado</b><span>Se abre el siguiente módulo</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · Barra de avance -->
+  <section class="escena clara" id="e6">
+    <div class="burbuja capa" data-b="1" style="width:1200px;height:1200px;left:360px;top:-700px;background:radial-gradient(circle, rgba(133,181,0,.12), rgba(133,181,0,0) 65%)"></div>
+    <img class="logo-esquina capa" src="assets/logo_color.png">
+    <div class="avance">
+      <div class="lbl capa" id="e6-lbl" style="position:relative">Tu barra de avance</div>
+      <div class="num capa" id="e6-num" style="position:relative"><span id="e6-val">0</span><sup>%</sup></div>
+      <div class="riel capa" id="e6-riel" style="position:relative"><div id="e6-bar"></div></div>
+      <div class="hitos capa" id="e6-hitos" style="position:relative"></div>
+      <div class="logro capa" id="e6-logro" style="position:relative">Llega al 100% cuando terminas los cursos</div>
+    </div>
+  </section>
+
+  <!-- 7 · Práctica y certificado -->
+  <section class="escena clara" id="e7">
+    <div class="burbuja capa" data-b="1" style="width:1000px;height:1000px;right:-400px;top:-460px;background:radial-gradient(circle, rgba(255,184,41,.16), rgba(255,184,41,0) 65%)"></div>
+    <img class="logo-esquina capa" src="assets/logo_color.png">
+    <div class="texto">
+      <div class="capa" id="e7-k" style="position:relative"><div class="kicker">Al final de la ruta</div></div>
+      <div class="capa titulo" id="e7-t1" style="position:relative">Tu tutora evalúa tu práctica</div>
+      <div class="capa titulo" id="e7-t2" style="position:relative;color:var(--secundario);margin-top:16px">y recibes tu certificado</div>
+    </div>
+    <div class="ventana capa" id="e7-v" style="left:900px;top:150px;width:910px;height:700px">
+      <div class="barra"><i></i><i></i><i></i><span>TPDV Academy · Certificado</span></div>
+      <div class="marco"><img id="e7-img" src="assets/08_certificado.png"></div>
+    </div>
+    <div class="insignia tarjeta capa" id="e7-ins" style="left:840px;top:760px">
+      <div class="circ" style="background:var(--acento)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><b>Evaluación práctica aprobada</b><span>Registrada por tu tutora</span></div>
+    </div>
+  </section>
+
+  <!-- 8 · Acceso -->
+  <section class="escena clara" id="e8">
+    <div class="burbuja capa" data-b="1" style="width:1100px;height:1100px;left:-460px;top:-520px;background:radial-gradient(circle, rgba(0,114,100,.10), rgba(0,114,100,0) 65%)"></div>
+    <img class="logo-esquina capa" src="assets/logo_color.png">
+    <div class="texto" style="width:760px">
+      <div class="capa" id="e8-k" style="position:relative"><div class="kicker">Cómo entrar</div></div>
+      <div class="capa titulo" id="e8-t" style="position:relative;font-size:70px">Entra con tu<br>correo de Tu<br>Proyecto de Vida</div>
+      <div class="capa" id="e8-c" style="position:relative"><div class="correo"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>tu.nombre@tuproyectodevida.cl</div></div>
+      <div class="capa nota" id="e8-n" style="position:relative"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="#007264" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#007264" stroke-width="2"/></svg>Solo para cuentas del equipo</div>
+    </div>
+    <div class="ventana capa" id="e8-v" style="left:960px;top:200px;width:820px;height:560px">
+      <div class="barra"><i></i><i></i><i></i><span>TPDV Academy</span></div>
+      <div class="marco"><img id="e8-img" src="assets/01_mi_ruta.png"></div>
+    </div>
+    <div class="telefono capa" id="e8-tel" style="left:1500px;top:360px"><div class="isla"></div><div class="pant"><img id="e8-timg" src="assets/11_movil_ruta.png"></div></div>
+  </section>
+
+  <!-- 9 · Cierre -->
+  <section class="escena oscura" id="e9">
+    <div class="burbuja capa" data-b="1" style="width:1100px;height:1100px;left:-380px;bottom:-600px;background:radial-gradient(circle, rgba(255,184,41,.18), rgba(255,184,41,0) 65%)"></div>
+    <div class="burbuja capa" data-b="2" style="width:1000px;height:1000px;right:-340px;top:-480px;background:radial-gradient(circle, rgba(133,181,0,.20), rgba(133,181,0,0) 65%)"></div>
+    <img class="capa" id="e9-logo" src="assets/logo_vertical_blanco.png" style="left:783px;top:150px;width:354px;">
+    <div class="centro capa" id="e9-marca" style="top:470px"><div class="marca-grande" style="font-size:118px">TPDV <span>Academy</span></div></div>
+    <div class="capa" id="e9-raya" style="left:830px;top:640px;width:260px"><div class="raya"></div></div>
+    <div class="centro capa" id="e9-lema" style="top:700px"><div class="lema">Tu camino <span>comienza aquí.</span></div></div>
+  </section>
+
+  <div id="negro"></div>
+</div>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);                         // salida suave
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const p = (t, t0, d = .6) => eo((t - t0) / d);
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+let L, E, DUR;
+const ICON_OK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#8FA5B4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#8FA5B4" stroke-width="2.2"/></svg>';
+const ICON_OPEN = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#fff"/><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+/** Momento en que empieza la palabra (n-ésima coincidencia) dentro de la escena. */
+function W(esc, palabra, n = 0) {
+  const ws = E[esc - 1].palabras.filter(w => w[0].toLowerCase().replace(/[^a-záéíóúñü0-9%]/g, '') === palabra.toLowerCase());
+  if (!ws[n]) throw new Error('No encuentro «' + palabra + '» en la escena ' + esc);
+  return ws[n][1];
+}
+function fin(esc) { const ws = E[esc - 1].palabras; return ws[ws.length - 1][2]; }
+function aparece(el, t, t0, { d = .7, dy = 40, dx = 0, s = 1, rebote = false } = {}) {
+  const k = rebote ? back((t - t0) / d) : p(t, t0, d);
+  const o = clamp((t - t0) / (d * .6));
+  el.style.opacity = o;
+  el.style.transform = `translate(${dx * (1 - k)}px, ${dy * (1 - k)}px) scale(${s + (1 - s) * k})`;
+}
+function burbujas(sec, t) {
+  sec.querySelectorAll('[data-b]').forEach(b => {
+    const i = +b.dataset.b;
+    b.style.transform = `translate(${Math.sin(t * .22 + i) * 40}px, ${Math.cos(t * .18 + i * 2) * 30}px)`;
+  });
+}
+
+function iniciar(linea) {
+  L = linea; E = linea.escenas; DUR = linea.duracion;
+  // Hitos de la escena 6
+  $('#e6-hitos').innerHTML = Array.from({ length: 8 }, (_, i) => `<div class="hito" data-h="${i}">${i + 1}</div>`).join('');
+  // Momentos de cada escena (la escena entra un poco antes que la voz)
+  window.inicioEscena = E.map((e, i) => i === 0 ? 0 : e.inicio - .05);
+}
+
+function render(t) {
+  const ini = window.inicioEscena;
+  const FUNDIDO = .55;
+  for (let i = 0; i < 9; i++) {
+    const sec = $('#e' + (i + 1));
+    const desde = ini[i], hasta = i < 8 ? ini[i + 1] + FUNDIDO : Infinity;
+    if (t < desde || t > hasta) { sec.style.display = 'none'; continue; }
+    sec.style.display = 'block';
+    sec.style.zIndex = i + 1;
+    sec.style.opacity = i === 0 ? 1 : eio((t - desde) / FUNDIDO);
+    burbujas(sec, t);
+    ESCENAS[i](t, sec);
+  }
+  // Fundido a negro al final
+  $('#negro').style.opacity = clamp((t - (DUR - .9)) / .9);
+}
+
+const ESCENAS = [
+  // 1 · Presentación
+  (t) => {
+    const tMarca = W(1, 'academia'), tSub = W(1, 'plataforma'), tSub2 = W(1, 'quienes');
+    // El logo está desde el primer cuadro (sirve de miniatura) y sube cuando entra el nombre.
+    const sube = eio((t - (tMarca - 1.1)) / 1.0);
+    const logo = $('#e1-logo');
+    logo.style.opacity = 1;
+    logo.style.transform = `translateY(${-205 * sube}px) scale(${1 + .03 * Math.sin(Math.min(t, 3) * .6) - .28 * sube})`;
+    aparece($('#e1-kicker'), t, .5, { dy: 20 });
+    $('#e1-kicker').style.opacity = clamp((t - .5) / .5) * (1 - clamp((t - (tMarca - 1)) / .5));
+    aparece($('#e1-marca'), t, tMarca - .35, { dy: 50, d: .9 });
+    const r = $('#e1-raya'); r.style.opacity = clamp((t - tMarca) / .3); r.firstElementChild.style.transform = `scaleX(${eo((t - tMarca) / .8)})`;
+    aparece($('#e1-sub'), t, tSub - .25, { dy: 30 });
+    aparece($('#e1-sub2'), t, tSub2 - .2, { dy: 24 });
+  },
+  // 2 · Todo en un solo lugar
+  (t) => {
+    const t0 = ini2();
+    aparece($('#e2-k'), t, t0 + .1, { dx: -30, dy: 0 });
+    aparece($('#e2-t'), t, t0 + .25, { dy: 40 });
+    aparece($('#e2-c1'), t, W(2, 'videos') - .1, { dy: 30, s: .7, rebote: true, d: .6 });
+    aparece($('#e2-c2'), t, W(2, 'guías') - .1, { dy: 30, s: .7, rebote: true, d: .6 });
+    aparece($('#e2-c3'), t, W(2, 'herramientas') - .1, { dy: 30, s: .7, rebote: true, d: .6 });
+    aparece($('#e2-b'), t, W(2, 'ordenados') - .2, { dy: 26 });
+    aparece($('#e2-v'), t, t0 + .2, { dx: 80, dy: 0, d: .9 });
+    $('#e2-logo').style.opacity = clamp((t - t0) / .6);
+    // Recorrido lento por la ruta (desplazamiento vertical)
+    const img = $('#e2-img');
+    const k = eio((t - (t0 + 1.2)) / 6.2);
+    img.style.transform = `translateY(${-560 * k}px)`;
+  },
+  // 3 · La ruta
+  (t) => {
+    const t0 = E[2].inicio;
+    aparece($('#e3-k'), t, t0, { dx: -30, dy: 0 });
+    aparece($('#e3-t'), t, t0 + .15, { dy: 34 });
+    const lt = $('#e3-lt'); lt.style.opacity = clamp((t - t0 - .3) / .4);
+    $('#e3-ltb').style.transform = `scaleX(${eio((t - W(3, 'semanas') + .3) / 1.2)})`;
+    $$('#e3 [data-s]').forEach((h, i) => aparece(h, t, W(3, 'semanas') - .3 + i * .22, { dy: 24, d: .5 }));
+    const cues = { ind: W(3, 'inducción'), ven: W(3, 'ventas'), mkt: W(3, 'marketing'), leg: W(3, 'legal'), fin: W(3, 'evaluación') };
+    const usados = {};
+    $$('#e3 [data-m]').forEach(m => {
+      const c = m.dataset.m; const n = usados[c] = (usados[c] || 0) + 1;
+      aparece(m, t, cues[c] - .15 + (n - 1) * .18, { dy: 40, s: .9, d: .6, rebote: true });
+    });
+  },
+  // 4 · Mini evaluación
+  (t) => {
+    const t0 = E[3].inicio;
+    aparece($('#e4-k'), t, t0, { dx: -30, dy: 0 });
+    aparece($('#e4-t'), t, t0 + .15, { dy: 40 });
+    aparece($('#e4-q'), t, t0 + .2, { dx: 70, dy: 0, d: .8 });
+    // Las 4 preguntas se van marcando mientras se dicen «cuatro preguntas»
+    const tP = W(4, 'cuatro'), tAp = W(4, 'apruebas');
+    $$('#e4 [data-p]').forEach((b, i) => {
+      const on = t > tP - .4 + i * .3;
+      b.style.background = on ? 'var(--secundario)' : '#D5E6F1';
+      b.style.transform = `scale(${on ? 1 + .25 * (1 - clamp((t - (tP - .4 + i * .3)) / .3)) : 1})`;
+    });
+    // Opción elegida
+    const sel = $('#e4 [data-o="2"]');
+    const ks = clamp((t - (t0 + 1.4)) / .3);
+    sel.style.borderColor = ks > 0 ? 'var(--primario)' : '#DCE7EE';
+    sel.style.background = ks > 0 ? '#EAF3F9' : '#fff';
+    sel.querySelector('i').style.transform = `scale(${ks})`;
+    sel.querySelector('.r').style.borderColor = ks > 0 ? 'var(--primario)' : '#A9BDCB';
+    // Resultado aprobado
+    const res = $('#e4-res');
+    const kr = p(t, tAp - .45, .5);
+    res.style.opacity = kr; res.style.transform = `scale(${.94 + .06 * kr})`;
+    $('#e4-pct').textContent = Math.round(100 * eo((t - (tAp - .45)) / .9)) + '%';
+    // Lo que sigue: aparece bloqueado y se abre
+    const tAbre = W(4, 'abre');
+    $$('#e4 [data-f]').forEach((f, i) => {
+      aparece(f, t, t0 + .9 + i * .2, { dy: 30, d: .6 });
+      const est = f.querySelector('.est');
+      const abierto = t > tAbre - .1 + i * .35;
+      const k = clamp((t - (tAbre - .1 + i * .35)) / .25);
+      est.style.background = abierto ? 'var(--exito)' : '#E6EEF3';
+      est.innerHTML = abierto ? ICON_OPEN : ICON_LOCK;
+      est.style.transform = `scale(${abierto ? 1 + .3 * (1 - k) : 1})`;
+      f.style.opacity = clamp((t - (t0 + .9 + i * .2)) / .4) * (abierto ? 1 : .72);
+    });
+  },
+  // 5 · Evaluación final
+  (t) => {
+    const t0 = E[4].inicio;
+    aparece($('#e5-k'), t, t0, { dx: -30, dy: 0 });
+    aparece($('#e5-t'), t, t0 + .15, { dy: 40 });
+    aparece($('#e5-b'), t, W(5, 'así') - .2, { dy: 26 });
+    aparece($('#e5-v'), t, t0 + .2, { dx: 80, dy: 0, d: .9 });
+    const img = $('#e5-img'); const k = eio((t - t0) / 6);
+    img.style.transform = `scale(${1 + .1 * k}) translate(${-8 * k}px, ${-4 * k}px)`;
+    aparece($('#e5-ins'), t, W(5, 'final') + .1, { dy: 40, s: .8, rebote: true, d: .7 });
+  },
+  // 6 · Barra de avance
+  (t) => {
+    const t0 = E[5].inicio, tCien = W(6, '100%'), tCursos = W(6, 'terminas');
+    aparece($('#e6-lbl'), t, t0, { dy: 20 });
+    aparece($('#e6-num'), t, t0 + .1, { dy: 30 });
+    aparece($('#e6-riel'), t, t0 + .2, { dy: 20 });
+    aparece($('#e6-hitos'), t, t0 + .3, { dy: 20 });
+    const v = 100 * eio((t - (t0 + .5)) / (tCien + .25 - (t0 + .5)));
+    $('#e6-val').textContent = Math.round(v);
+    const lleno = v >= 99.5;
+    $('#e6-bar').style.width = v + '%';
+    $('#e6-bar').style.background = lleno ? 'linear-gradient(90deg, #6E9800, var(--exito))' : 'linear-gradient(90deg, var(--primario), var(--secundario))';
+    $('#e6-num').style.color = lleno ? 'var(--exito)' : 'var(--primario)';
+    $$('#e6 [data-h]').forEach((h, i) => {
+      const hecho = v >= (i + 1) * 12.5 - .5;
+      h.style.background = hecho ? 'var(--exito)' : '#fff';
+      h.style.borderColor = hecho ? 'var(--exito)' : '#C7D9E5';
+      h.innerHTML = hecho ? ICON_OK : String(i + 1);
+    });
+    aparece($('#e6-logro'), t, tCursos - .3, { dy: 30, s: .9, rebote: true });
+  },
+  // 7 · Práctica y certificado
+  (t) => {
+    const t0 = E[6].inicio;
+    aparece($('#e7-k'), t, t0, { dx: -30, dy: 0 });
+    aparece($('#e7-t1'), t, W(7, 'tutora') - .3, { dy: 40 });
+    aparece($('#e7-t2'), t, W(7, 'recibes') - .2, { dy: 40 });
+    aparece($('#e7-ins'), t, W(7, 'práctica') - .1, { dy: 40, s: .8, rebote: true });
+    aparece($('#e7-v'), t, t0 + .25, { dx: 80, dy: 0, d: .9 });
+    const img = $('#e7-img'); const k = eio((t - W(7, 'recibes') + .3) / 2.2);
+    img.style.transform = `scale(${1 + .22 * k}) translate(${-118 * k}px, ${-40 * k}px)`;
+    $('#e7-ins').style.zIndex = 5;
+  },
+  // 8 · Acceso
+  (t) => {
+    const t0 = E[7].inicio;
+    aparece($('#e8-k'), t, t0, { dx: -30, dy: 0 });
+    aparece($('#e8-t'), t, t0 + .15, { dy: 40 });
+    aparece($('#e8-c'), t, W(8, 'correo') - .1, { dy: 30, s: .9, rebote: true });
+    aparece($('#e8-n'), t, W(8, 'vida') - .1, { dy: 20 });
+    aparece($('#e8-v'), t, W(8, 'computador') - .35, { dx: 80, dy: 0, d: .8 });
+    aparece($('#e8-tel'), t, W(8, 'celular') - .35, { dy: 120, d: .8 });
+    $('#e8-img').style.transform = `translateY(${-160 * eio((t - W(8, 'computador')) / 4)}px)`;
+    $('#e8-timg').style.transform = `translateY(${-220 * eio((t - W(8, 'celular')) / 3.5)}px)`;
+  },
+  // 9 · Cierre
+  (t) => {
+    const t0 = E[8].inicio, tLema = W(9, 'camino');
+    aparece($('#e9-logo'), t, t0 - .1, { dy: 30, s: .9, d: .9 });
+    aparece($('#e9-marca'), t, t0 + .1, { dy: 40, d: .9 });
+    const r = $('#e9-raya'); r.style.opacity = clamp((t - t0 - .4) / .3); r.firstElementChild.style.transform = `scaleX(${eo((t - t0 - .4) / .8)})`;
+    aparece($('#e9-lema'), t, tLema - .45, { dy: 30, d: .8 });
+  },
+];
+function ini2() { return E[1].inicio; }
+window.iniciar = iniciar; window.render = render;
+</script>
+</body>
+</html>

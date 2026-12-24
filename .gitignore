@@ -13,3 +13,7 @@ storage_vectorial/
 
 # TPDV Academy: correos de los administradores (no se publican en el repositorio)
 academia/src/11_Administradores.gs
+
+# Video de lanzamiento: archivos generados al construirlo (logos, fuentes, capturas y videos)
+academia/video_lanzamiento/salida/
+academia/video_lanzamiento/escenas/assets/
