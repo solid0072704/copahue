@@ -75,6 +75,8 @@ ETIQUETAS = {
 
 ETAPAS_CERRADAS = {"closedwon", "closedlost"}
 ESTADOS_EN_SLA = {"asignado", "reasignado"}
+# El buscador de HubSpot tarda en mostrar los negocios recién creados: durante este rato se cuentan de memoria
+VENTANA_INDICE = timedelta(minutes=10)
 
 
 def ahora_utc():
@@ -148,6 +150,7 @@ class Distribuidor:
         self.reloj = reloj
         self._candados = defaultdict(threading.Lock)
         self._candado_global = threading.Lock()
+        self._recientes = []  # [(creado_en, negocio_id, vendedor_id, proyecto)]
 
     # ------------------------------------------------------------ entrada
     def procesar(self, contacto_id, proyecto=None, zona=""):
@@ -182,7 +185,9 @@ class Distribuidor:
                 asignado = parse_fecha(np_.get("central_asignado_en")) or parse_fecha(np_.get("createdate"))
             negocio_reciente = bool(asignado and ahora - asignado < ventana)
             if negocio_reciente or (contacto_reciente and np_.get("central_tarea_id")):
-                dueño = np_.get("hubspot_owner_id", "")
+                dueño = np_.get("hubspot_owner_id") or ""
+                if negocio_reciente and dueño and not self._tiene_tarea(n):
+                    return self._completar_reparto(contacto_id, p, n, valor_crm, activos, negocios, ahora)
                 log.info("Contacto %s: aviso repetido, negocio %s ya asignado", contacto_id, n["id"])
                 return Resultado(
                     "duplicado", contacto_id, n["id"], dueño, self._nombre(dueño, activos), valor_crm,
@@ -214,13 +219,20 @@ class Distribuidor:
         reutilizado = mismos[0] if mismos else None
         if reutilizado:
             negocio_id = reutilizado["id"]
+            # Si el negocio ya avanzó de etapa, el SLA no puede saber si lo atendieron: queda fuera del seguimiento
+            en_inicio = reutilizado["properties"].get("dealstage") == self.tabla.etapa_inicial
+            seguimiento = {
+                "central_estado": "asignado" if en_inicio else "existente",
+                "central_asignado_en": iso(ahora),
+                "central_reasignaciones": "0",
+                "central_vendedores_previos": "",
+            }
             self._actualizar(
-                "deals", negocio_id,
-                {"hubspot_owner_id": vendedor_id, "central_estado": "asignado", "central_asignado_en": iso(ahora)},
-                opcionales=("central_estado", "central_asignado_en"),
+                "deals", negocio_id, {"hubspot_owner_id": vendedor_id, **seguimiento}, opcionales=tuple(seguimiento)
             )
         else:
             negocio_id = self._crear_negocio(contacto_id, p, valor_crm, proyecto, vendedor_id, ahora)
+            self._recientes.append((ahora, str(negocio_id), vendedor_id, valor_crm))
 
         tarea_id = self._crear_tarea(contacto_id, negocio_id, p, valor_crm, vendedor_id, ahora, "nuevo")
         self._actualizar("deals", negocio_id, {"central_tarea_id": tarea_id}, opcionales=("central_tarea_id",))
@@ -248,12 +260,22 @@ class Distribuidor:
         ]
         if self.tabla.contar_carga == "central":
             filtros.append({"propertyName": "fuente", "operator": "EQ", "value": self.cfg.fuente})
-        total, del_proyecto = Counter(), Counter()
+        total, del_proyecto, vistos = Counter(), Counter(), set()
         for n in self.hs.buscar("deals", [filtros], ("hubspot_owner_id", "proyecto_de_interes"), max_paginas=10):
             np_ = n.get("properties", {})
             dueño = str(np_.get("hubspot_owner_id") or "")
+            vistos.add(str(n.get("id")))
             total[dueño] += 1
             if valor_proyecto and self.tabla.mismo_proyecto(np_.get("proyecto_de_interes"), valor_proyecto):
+                del_proyecto[dueño] += 1
+        # Recién asignados que el buscador aún no muestra: sin esto, una tanda de leads iría toda al mismo vendedor
+        desde = max(ahora - VENTANA_INDICE, self.tabla.inicio_del_dia(ahora))
+        self._recientes = [x for x in self._recientes if x[0] >= desde]
+        for _, negocio_id, dueño, proyecto in self._recientes:
+            if negocio_id in vistos or dueño not in ids:
+                continue
+            total[dueño] += 1
+            if valor_proyecto and self.tabla.mismo_proyecto(proyecto, valor_proyecto):
                 del_proyecto[dueño] += 1
         return (del_proyecto if valor_proyecto else total), total
 
@@ -350,6 +372,23 @@ class Distribuidor:
                 f"{self.tabla.sla_minutos} minutos hábiles. Si no, el lead pasa a otro vendedor del proyecto.</p>"
             )
         return "".join(partes)
+
+    def _tiene_tarea(self, negocio):
+        return bool(negocio["properties"].get("central_tarea_id") or self.hs.asociados("deals", negocio["id"], "tasks"))
+
+    def _completar_reparto(self, contacto_id, p, negocio, valor_crm, activos, negocios, ahora):
+        """El negocio se creó, pero HubSpot falló antes de crear la tarea: se termina con el mismo vendedor."""
+        vendedor_id = negocio["properties"]["hubspot_owner_id"]
+        tarea_id = self._crear_tarea(contacto_id, negocio["id"], p, valor_crm, vendedor_id, ahora, "nuevo")
+        cambios = {"central_tarea_id": tarea_id, "central_asignado_en": iso(ahora)}
+        self._actualizar("deals", negocio["id"], cambios, opcionales=tuple(cambios))
+        self._actualizar_contacto(contacto_id, p, vendedor_id, negocios, activos, ahora)
+        self._avisar(vendedor_id, activos, p, valor_crm, contacto_id, "nuevo")
+        log.info("Contacto %s: se completó el reparto pendiente del negocio %s", contacto_id, negocio["id"])
+        return Resultado(
+            "asignado", contacto_id, negocio["id"], vendedor_id, self._nombre(vendedor_id, activos), valor_crm,
+            "negocio_existente", tarea_id, "Se completó un reparto que había quedado a medias.",
+        )
 
     def _cliente_que_vuelve(self, contacto_id, p, negocio, valor_crm, activos, negocios, ahora):
         np_ = negocio["properties"]

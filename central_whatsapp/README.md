@@ -67,6 +67,7 @@ pip install -r requirements-central.txt
 ```
 
 ```bash
+python run_central.py instalar --simular   # muestra qué crearía, sin escribir en HubSpot
 python run_central.py instalar
 ```
 
@@ -119,7 +120,7 @@ turnos propios y alias de proyectos.
 
 1. **Aviso repetido**: si la central ya asignó o avisó por ese negocio hace menos de 30 minutos, no hace nada
    (por ejemplo, si el workflow vuelve a marcar al contacto).
-2. **Cliente que vuelve**: si el contacto tiene un negocio abierto del mismo proyecto y su vendedor está activo, se
+2. **Cliente que vuelve**: si el contacto tiene un negocio abierto del mismo proyecto y su vendedor está activo y no ausente, se
    queda con él: se le crea una tarea "Cliente volvió a escribir" y no se duplica el negocio.
 3. **Lead nuevo**: entre los vendedores del proyecto que están activos en HubSpot, no ausentes y bajo su tope diario,
    prefiere a los que están en turno y elige al de **menor carga de hoy en ese proyecto en relación con su peso**
@@ -142,6 +143,7 @@ Lo que crea en HubSpot:
 Un lead está **atendido** cuando el vendedor completa la tarea, mueve el negocio de *Identificación de Oportunidad*
 o lo cierra. Si pasan `sla.minutos` (15) **hábiles** sin eso, el negocio y su tarea pasan al siguiente vendedor del
 proyecto (con nota en el historial). Después de `max_reasignaciones` (2), se escala al supervisor con una tarea.
+Los negocios que ya habían avanzado de etapa y cambian de vendedor reciben su tarea, pero no entran al SLA.
 Al atenderse se guarda **Minutos hábiles hasta la atención** para medir tiempos de respuesta por vendedor.
 
 ## 5. Workflow en HubSpot (sin webhook)

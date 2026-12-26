@@ -3,11 +3,14 @@
 import itertools
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
 
+import run_central
+from central_whatsapp import distribuidor
 from central_whatsapp.config import ConfigCentral
 from central_whatsapp.consulta import PROPIEDAD_PENDIENTE, consultar_pendientes
 from central_whatsapp.distribuidor import Distribuidor, iso, parse_fecha, telefono_whatsapp
@@ -408,6 +411,37 @@ def test_consulta_error_pasajero_deja_marcado(dist, hs):
     assert hs.objetos["contacts"][a][PROPIEDAD_PENDIENTE] == "false"
 
 
+def test_consulta_falla_al_crear_la_tarea_se_completa_despues(dist, hs, reloj):
+    """El negocio se crea pero la tarea falla (p. ej. 403 por alcance faltante): no puede quedar sin aviso."""
+    a = contacto(hs, central_pendiente_reparto="true")
+    original = hs.crear
+
+    def crear(objeto, propiedades, asociaciones=()):
+        if objeto == "tasks":
+            raise ErrorHubSpot(403, "falta un alcance")
+        return original(objeto, propiedades, asociaciones)
+
+    hs.crear = crear
+    assert consultar_pendientes(dist).errores and hs.objetos["contacts"][a][PROPIEDAD_PENDIENTE] == "true"
+    hs.crear = original
+    reloj.avanzar(minutes=1)
+    r = consultar_pendientes(dist)
+    assert r.asignados == 1 and len(hs.objetos["deals"]) == 1 and len(hs.objetos["tasks"]) == 1
+    (negocio,), (tarea,) = hs.objetos["deals"].values(), hs.objetos["tasks"].values()
+    assert tarea["hubspot_owner_id"] == negocio["hubspot_owner_id"] == "101"
+    assert hs.objetos["contacts"][a]["hubspot_owner_id"] == "101"
+
+
+def test_tanda_se_reparte_aunque_el_buscador_vaya_atrasado(dist, hs):
+    """El buscador de HubSpot tarda en indexar: los negocios recién creados aún no aparecen."""
+    original = hs.buscar
+    hs.buscar = lambda objeto, *a, **kw: iter(()) if objeto == "deals" else original(objeto, *a, **kw)
+    for _ in range(6):
+        contacto(hs, central_pendiente_reparto="true")
+    assert consultar_pendientes(dist).asignados == 6
+    assert Counter(n["hubspot_owner_id"] for n in hs.objetos["deals"].values()) == {"101": 4, "102": 2}
+
+
 def test_consulta_error_permanente_desmarca(dist, hs):
     a = contacto(hs, central_pendiente_reparto="true")
     hs.fallar_con = ErrorHubSpot(400, "datos inválidos")
@@ -491,6 +525,45 @@ def test_sla_etapa_movida_cuenta_como_atendido(dist, hs, reloj):
     assert revisar_sla(dist).atendidos == 1
 
 
+def test_sla_sigue_negocio_antiguo_de_otra_fuente(dist, hs, reloj):
+    c = contacto(hs, hubspot_owner_id="777")
+    negocio = hs.agregar(
+        "deals",
+        {"pipeline": "default", "dealstage": "appointmentscheduled", "hubspot_owner_id": "777", "fuente": "google",
+         "hs_is_closed": "false", "proyecto_de_interes": "Raíces de Curicó", "createdate": "2026-10-01T12:00:00Z",
+         "central_reasignaciones": "2", "central_vendedores_previos": "102"},
+        asociar=[("contacts", c)],
+    )
+    assert dist.procesar(c).vendedor_id == "101"
+    reloj.avanzar(minutes=16)
+    assert revisar_sla(dist).reasignados == 1
+    assert hs.objetos["deals"][negocio]["hubspot_owner_id"] == "102"
+
+
+def test_negocio_avanzado_que_cambia_de_vendedor_no_se_da_por_atendido(dist, hs, reloj):
+    c = contacto(hs, hubspot_owner_id="777")
+    negocio = hs.agregar(
+        "deals",
+        {"pipeline": "default", "dealstage": "189519371", "hubspot_owner_id": "777", "hs_is_closed": "false",
+         "proyecto_de_interes": "Raíces de Curicó", "createdate": "2026-10-01T12:00:00Z"},
+        asociar=[("contacts", c)],
+    )
+    r = dist.procesar(c)
+    reloj.avanzar(minutes=16)
+    assert r.vendedor_id == "101" and r.tarea_id and revisar_sla(dist).revisados == 0
+    assert hs.objetos["deals"][negocio]["central_estado"] == "existente"
+
+
+def test_sla_crea_la_tarea_si_la_borraron(dist, hs, reloj):
+    r = dist.procesar(contacto(hs))
+    del hs.objetos["tasks"][r.tarea_id]
+    reloj.avanzar(minutes=16)
+    assert revisar_sla(dist).reasignados == 1
+    (id_, tarea), = hs.objetos["tasks"].items()
+    assert tarea["hubspot_owner_id"] == "102"
+    assert hs.objetos["deals"][r.negocio_id]["central_tarea_id"] == id_
+
+
 # ----------------------------------------------------------------- servicio
 @pytest.fixture
 def cliente_web(dist):
@@ -545,6 +618,22 @@ def test_instalar_es_idempotente(hs):
     creadas = {n for _, n in hs.creadas}
     assert "central_resumen" not in creadas and "central_estado" in creadas
     assert len(resumen) == sum(len(v) for v in PROPIEDADES.values())
+
+
+def test_simular_por_comando_o_entorno_no_escribe(hs, tmp_path, monkeypatch, capsys):
+    ruteo = tmp_path / "ruteo.yaml"
+    ruteo.write_text(YAML, encoding="utf-8")
+    monkeypatch.setattr(run_central, "_cliente", lambda cfg: hs)
+    monkeypatch.setattr(distribuidor, "ClienteHubSpot", lambda *a: hs)
+    c = contacto(hs)
+    antes = dict(hs.objetos["contacts"][c])
+    for simular_cfg, simular_arg in ((True, False), (False, True)):
+        cfg = ConfigCentral(hubspot_token="x", ruteo_archivo=str(ruteo), simular=simular_cfg)
+        run_central.cmd_instalar(cfg, SimpleNamespace(simular=simular_arg))
+        run_central.cmd_asignar(cfg, SimpleNamespace(simular=simular_arg, contacto=c, proyecto=None))
+    assert not hs.creadas and not hs.grupos and not hs.objetos["deals"] and not hs.objetos["tasks"]
+    assert hs.objetos["contacts"][c] == antes
+    assert "no se creó nada en HubSpot" in capsys.readouterr().out
 
 
 def test_sugerir_ruteo(hs):

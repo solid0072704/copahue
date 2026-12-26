@@ -13,7 +13,7 @@ import logging
 from dataclasses import asdict, dataclass, field
 from datetime import timedelta
 
-from .distribuidor import ESTADOS_EN_SLA, PROPS_NEGOCIO, iso, ms, parse_fecha
+from .distribuidor import ESTADOS_EN_SLA, PROPS_CONTACTO, PROPS_NEGOCIO, iso, ms, parse_fecha
 from .hubspot import ErrorHubSpot
 from .ruteo import elegir_vendedor
 
@@ -46,13 +46,14 @@ class ResultadoSLA:
 
 
 def revisar_sla(dist, ahora=None, dias=7):
-    hs, cfg = dist.hs, dist.cfg
+    hs = dist.hs
     ahora = ahora or dist.reloj()
     r = ResultadoSLA()
+    # Se busca por estado y fecha de asignación, no por fuente ni creación: también hay que seguir
+    # los negocios antiguos (o de otra fuente) que la central le pasó a un vendedor nuevo.
     filtros = [
-        {"propertyName": "fuente", "operator": "EQ", "value": cfg.fuente},
         {"propertyName": "central_estado", "operator": "IN", "values": sorted(ESTADOS_EN_SLA)},
-        {"propertyName": "createdate", "operator": "GTE", "value": ms(ahora - timedelta(days=dias))},
+        {"propertyName": "central_asignado_en", "operator": "GTE", "value": ms(ahora - timedelta(days=dias))},
     ]
     negocios = list(hs.buscar("deals", [filtros], PROPS_NEGOCIO, max_paginas=10))
     activos = hs.propietarios()
@@ -75,10 +76,11 @@ def _revisar(dist, negocio, ahora, activos, r):
     asignado = parse_fecha(p.get("central_asignado_en")) or parse_fecha(p.get("createdate")) or ahora
     tarea_id = str(p.get("central_tarea_id") or "")
 
-    completada_en = None
+    completada_en, tarea_viva = None, False
     if tarea_id and not tarea_id.startswith("simulado"):
         try:
             t = hs.leer("tasks", tarea_id, ("hs_task_status", "hs_task_completion_date")).get("properties", {})
+            tarea_viva = True
         except ErrorHubSpot as e:
             if e.status != 404:
                 raise
@@ -132,9 +134,13 @@ def _revisar(dist, negocio, ahora, activos, r):
             "central_asignado_en": iso(ahora),
         },
     )
-    if tarea_id and not tarea_id.startswith("simulado"):
+    if tarea_viva:
         vence = tabla.sumar_minutos_habiles(ahora, tabla.sla_minutos)
         hs.actualizar("tasks", tarea_id, {"hubspot_owner_id": nuevo.id, "hs_timestamp": iso(vence)})
+    elif contacto_id:  # nunca se creó o la borraron: el nuevo vendedor igual necesita su tarea
+        datos = hs.leer("contacts", contacto_id, PROPS_CONTACTO).get("properties", {})
+        nueva = dist._crear_tarea(contacto_id, id_, datos, valor, nuevo.id, ahora, "nuevo")
+        hs.actualizar("deals", id_, {"central_tarea_id": nueva})
     anterior = dist._nombre(actual, activos) or actual or "sin vendedor"
     nombre_nuevo = dist._nombre(nuevo.id, activos) or nuevo.id
     _nota(

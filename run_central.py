@@ -36,10 +36,18 @@ def _cliente(cfg):
 
 
 def cmd_instalar(cfg, args):
+    from central_whatsapp.hubspot import ClienteSoloLectura
     from central_whatsapp.instalar import instalar
 
-    for linea in instalar(_cliente(cfg)):
+    hs = _cliente(cfg)
+    simular = args.simular or cfg.simular
+    if simular:
+        hs = ClienteSoloLectura(hs)
+    for linea in instalar(hs):
         print(linea)
+    if simular:
+        print("Modo simulación: no se creó nada en HubSpot. Las líneas con «+» son las que se crearían.")
+        return
     print("Listo. Las propiedades quedaron en el grupo «Central WhatsApp» de contactos y negocios.")
 
 
@@ -94,10 +102,11 @@ def cmd_asignar(cfg, args):
 
     if not cfg.hubspot_configurado:
         sys.exit("Falta HUBSPOT_TOKEN.")
-    dist = construir(cfg, simular=args.simular)
+    simular = args.simular or cfg.simular  # CENTRAL_SIMULAR=true manda aunque falte --simular
+    dist = construir(cfg, simular=simular)
     r = dist.procesar(args.contacto, proyecto=args.proyecto)
     print(json.dumps(r.como_dict(), ensure_ascii=False, indent=2))
-    if args.simular:
+    if simular:
         print("\nModo simulación: esto es lo que se habría escrito en HubSpot:")
         for e in dist.hs.escrituras:
             if e[0] == "crear":
@@ -177,7 +186,8 @@ def main():
     parser = argparse.ArgumentParser(description="Central de WhatsApp: reparto de leads de Breeze a los vendedores")
     sub = parser.add_subparsers(dest="comando", required=True)
 
-    sub.add_parser("instalar", help="crea las propiedades de la central en HubSpot")
+    s = sub.add_parser("instalar", help="crea las propiedades de la central en HubSpot")
+    s.add_argument("--simular", action="store_true", help="muestra qué propiedades crearía, sin escribir en HubSpot")
 
     s = sub.add_parser("sugerir-ruteo", help="arma el archivo de ruteo con los negocios de los últimos días")
     s.add_argument("--dias", type=int, default=90)
