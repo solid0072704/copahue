@@ -3,6 +3,12 @@ data/*.db
 data/*.db-*
 # Credenciales
 .env
+# Ruteo real de la central de WhatsApp (nombres e IDs del equipo de ventas)
+central_whatsapp/ruteo.yaml
+# Estimación de costos con datos de la cuenta de HubSpot (no se publica)
+costos_central_whatsapp.xlsx
+hoja_de_ruta_central_whatsapp.xlsx
+auditoria_hubspot_central.xlsx
 .streamlit/secrets.toml
 # Python
 __pycache__/
