@@ -3,6 +3,7 @@
 import dataclasses
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
+from email.utils import format_datetime
 
 import pandas as pd
 import pytest
@@ -64,13 +65,13 @@ def db(cfg):
     base.cerrar()
 
 
-def correo_notificacion(html=HTML_FORMSUBMIT, asunto="Nueva descarga del ebook — Hyperion", msg_id="<abc@formsubmit>"):
+def correo_notificacion(html=HTML_FORMSUBMIT, asunto="Nueva descarga del ebook — Hyperion", msg_id="<abc@formsubmit>", fecha=None):
     msg = EmailMessage()
     msg["From"] = "FormSubmit <submissions@formsubmit.co>"
     msg["To"] = "yo@miempresa.example"
     msg["Subject"] = asunto
     msg["Message-ID"] = msg_id
-    msg["Date"] = "Sun, 11 Oct 2026 15:28:51 +0000"
+    msg["Date"] = format_datetime(fecha) if fecha else "Sun, 11 Oct 2026 15:28:51 +0000"
     msg.set_content("ver versión html")
     msg.add_alternative(html, subtype="html")
     return msg.as_bytes()
@@ -289,7 +290,10 @@ class GmailFalso:
 
 def test_ciclo_completo_con_gmail_simulado(monkeypatch, db, cfg):
     cfg = dataclasses.replace(cfg, gmail_usuario="yo@miempresa.example", gmail_app_password="x", notificar_a="yo@miempresa.example", seguimiento_modo="borradores")
-    falso = GmailFalso(cfg, [correo_notificacion()])
+    # Descarga de hoy: con una fecha fija, el lead envejece y deja de recibir seguimiento
+    hoy = datetime.now(timezone.utc)
+    reciente = HTML_FORMSUBMIT.replace("Sun, Oct 11, 2026 3:28 PM", f"{hoy:%a, %b %d, %Y %I:%M %p}")
+    falso = GmailFalso(cfg, [correo_notificacion(html=reciente, fecha=hoy)])
     monkeypatch.setattr("agentes_ebook.orquestador.ClienteGmail", lambda c: falso)
     enviados = []
     monkeypatch.setattr("agentes_ebook.notificador.enviar_correo", lambda *a, **k: enviados.append(a[2]) or "ok")
