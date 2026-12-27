@@ -17,12 +17,13 @@ def main():
     config = json.loads(Path(__file__).with_name("config.json").read_text(encoding="utf-8"))
     activos = json.loads((MESA / "data" / "config.json").read_text(encoding="utf-8"))["activos"]
     ayer = (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
-    series, codigo = {}, 0
+    series, retiradas, codigo = {}, set(), 0
     for activo in activos:
         moneda = activo["moneda"]
         with open(MESA / "data" / "clean" / f"precio_{moneda}.csv", newline="", encoding="utf-8") as archivo:
             cierres = {f["fecha"]: float(f["cierre"]) for f in csv.DictReader(archivo)}
         series[moneda] = calcular(cierres, config, activo["baja"] or ayer)
+        retiradas.update([moneda] if activo["baja"] else [])
 
     REPORTES.mkdir(parents=True, exist_ok=True)
     with open(REPORTES / "regime.csv", "w", newline="", encoding="utf-8") as archivo:
@@ -31,9 +32,11 @@ def main():
         for fecha, moneda, f in sorted((f["fecha"], m, f) for m, filas in series.items() for f in filas):
             salida.writerow([fecha, moneda, f"{f['volatilidad'] * 100:.2f}", f"{f['tamano'] * 100:.2f}",
                              f["etiqueta"], f["precio_aprobado"], f["vale_desde"]])
-    crear(series, config, REPORTES / "regime.html")
+    crear({m: series[m] for m in ("BTC", "ETH")}, config, REPORTES / "regime.html")
 
     for moneda, filas in series.items():
+        if moneda in retiradas:
+            continue
         hoy, antes = filas[-1], filas[-2]
         print(f"{hoy['fecha']} {moneda}: {hoy['etiqueta']}, volatilidad {hoy['volatilidad']:.1%}, "
               f"tamaño {hoy['tamano']:.1%} (el día anterior {antes['tamano']:.1%})")

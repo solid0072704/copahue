@@ -120,6 +120,12 @@ def main():
         datos, todos = universo(modulo, completos), universo(modulo, con_bloqueados)
         tramos = revisiones(primer_dia(modulo, datos), config)
         desde, hasta = tramos[0][0], tramos[-1][1]
+        if hasattr(modulo, "PRIMERO"):
+            # Contexto: antes del listado los precios son de referencia y no había funding.
+            anotar(modulo.NOMBRE, version, "practica", modulo.PRIMERO,
+                   sumar(sumar_meses(modulo.PRIMERO, config["meses_practica"]), -1),
+                   probar(modulo.reglas(datos._replace(inicio={})), modulo.PRIMERO,
+                          sumar(sumar_meses(modulo.PRIMERO, config["meses_practica"]), -1), config))
         # Los números de las reglas son fijos, así que los tramos seguidos se corren unidos.
         unido = probar(modulo.reglas(datos), desde, hasta, config)
         anotar(modulo.NOMBRE, version, "revision", desde, hasta, unido)
