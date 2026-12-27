@@ -1,5 +1,6 @@
 {
  "efectivo": 1000.0,
+ "funding_pagado": 0.0,
  "ordenes": {},
  "posiciones": {}
 }

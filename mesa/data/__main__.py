@@ -1,4 +1,6 @@
-"""Data Agent: python -m mesa.data [--sin-descargar]
+"""Data Agent: python -m mesa.data [--sin-descargar] [--solo-precios]
+
+--solo-precios omite el funding, que es lo lento: segundos en vez de unos 40 minutos.
 
 Descarga, revisa cada fila y escribe mesa/reports/data.md.
 Termina con código 1 si el último día cerrado de alguna moneda no quedó aprobado.
@@ -42,28 +44,34 @@ def main():
     ahora = datetime.now(timezone.utc)
     hasta = (ahora.date() - timedelta(days=1)).isoformat()
     avisos, tabla, detalle, faltan = [], [], [], []
+    con_funding = "--solo-precios" not in sys.argv
+    if not con_funding:
+        avisos.append("Corrida de solo precios: el funding no se actualizó ni se revisó.")
 
     for activo in config["activos"]:
         moneda = activo["moneda"]
         if "--sin-descargar" not in sys.argv:
-            avisos += recolectar.recolectar(activo, CARPETA, ahora)
+            avisos += recolectar.recolectar(activo, CARPETA, ahora, con_funding)
         crudo = CARPETA / "crudo"
         filas = leer(crudo / f"precio_{moneda}.csv")
         segundas = {f: leer(crudo / f"{f}_{moneda}.csv") for f in verificar.PRIORIDAD}
         precios, malos = verificar.verificar_precios(filas, segundas, config, hasta, activo["baja"])
-        pagos = leer(crudo / f"funding_{moneda}.csv")
-        funding, malos_f = verificar.verificar_funding(pagos, min(hasta, activo["baja"] or hasta))
 
         escribir(CARPETA / "clean" / f"precio_{moneda}.csv",
                  COLUMNAS_PRECIO + COMPARACION + ["atipico_confirmado", "con_operaciones"], precios)
         escribir(CARPETA / "blocked" / f"precio_{moneda}.csv",
                  COLUMNAS_PRECIO + COMPARACION + ["revision", "motivo"], malos)
-        escribir(CARPETA / "clean" / f"funding_{moneda}.csv",
-                 ["fecha", "funding_dia", "pagos", "fuente", "segunda_fuente"], funding)
-        escribir(CARPETA / "blocked" / f"funding_{moneda}.csv",
-                 COLUMNAS_FUNDING + ["revision", "motivo"], malos_f)
+        revisados = [("Precio", precios, malos)]
+        if con_funding:
+            funding, malos_f = verificar.verificar_funding(
+                leer(crudo / f"funding_{moneda}.csv"), min(hasta, activo["baja"] or hasta))
+            escribir(CARPETA / "clean" / f"funding_{moneda}.csv",
+                     ["fecha", "funding_dia", "pagos", "fuente", "segunda_fuente"], funding)
+            escribir(CARPETA / "blocked" / f"funding_{moneda}.csv",
+                     COLUMNAS_FUNDING + ["revision", "motivo"], malos_f)
+            revisados.append(("Funding", funding, malos_f))
 
-        for nombre, buenas, malas in (("Precio", precios, malos), ("Funding", funding, malos_f)):
+        for nombre, buenas, malas in revisados:
             rango = f"{buenas[0]['fecha']} a {buenas[-1]['fecha']}" if buenas else "nada aprobado"
             tabla.append(f"| {moneda} | {nombre} | {len(buenas) + len(malas)} | {len(buenas)} "
                          f"| {len(malas)} | {rango} |")

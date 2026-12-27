@@ -37,9 +37,9 @@ def main():
 
     ganadoras, plan = leer("winners.csv"), leer("allocation.csv")
     con_dinero = any(f["regla"] != "EFECTIVO" and float(f["parte_final_pct"]) > 0 for f in plan)
-    metas, avisos = {}, []
+    metas, avisos, congelar = {}, [], False
     if con_dinero:
-        metas, avisos = objetivos(plan, cargar_reglas(ganadoras),
+        metas, avisos, congelar = objetivos(plan, cargar_reglas(ganadoras),
                                   {(g["regla"], g["version"]): g["desde"] for g in ganadoras},
                                   lab.cargar(), hoy, ayer)
     historia = [{"fecha": f["fecha"], "valor": float(f["valor"]), "maximo": float(f["maximo"])}
@@ -48,7 +48,7 @@ def main():
     motor = Motor(CuentaPapel(REPORTES / "cuenta_papel.json", mercado, config), mercado, config, historia,
                   vols, guard.KILL, guard.BITACORA)
     try:
-        cuenta = motor.correr(metas)
+        cuenta = motor.correr(metas, congelar)
     finally:
         motor.anotar_ejecuciones(REPORTES / "fills.csv")
 
@@ -63,7 +63,7 @@ def main():
         "# Motor de órdenes", "", f"Fecha: {hoy}. Cuenta en papel: **US${cuenta.valor:.2f}** (dinero ficticio).",
         "", *(f"- {n}" for n in notas), "", f"Posiciones abiertas: {len(cuenta.posiciones)}.",
         *(f"- {p.moneda}: {'compra' if p.lado > 0 else 'corto'} de {p.cantidad:g} a {p.precio:g}, "
-          f"stop en {p.stop:g}." for p in cuenta.posiciones), ""])
+          f"stop en {p.stop}." for p in cuenta.posiciones), ""])
     (REPORTES / "ejecucion.md").write_text(texto, encoding="utf-8")
     print(texto)
     return 0

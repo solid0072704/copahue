@@ -123,7 +123,7 @@ def pagos_funding(moneda, desde_ms, ahora, pausa=2.0):
         time.sleep(pausa)  # respeta el límite de pedidos del exchange
 
 
-def recolectar(activo, carpeta, ahora):
+def recolectar(activo, carpeta, ahora, con_funding=True):
     """Actualiza los archivos crudos de una moneda. Devuelve los avisos."""
     moneda, avisos = activo["moneda"], []
     crudo = Path(carpeta) / "crudo"
@@ -150,6 +150,8 @@ def recolectar(activo, carpeta, ahora):
         filas, _ = agregar_nuevas(leer(ruta), llegadas, "fecha", "cierre")
         escribir(ruta, COLUMNAS_SEGUNDA, filas)
 
+    if not con_funding:
+        return avisos
     ruta = crudo / f"funding_{moneda}.csv"
     guardadas = leer(ruta)
     desde = INICIO_FUNDING_MS

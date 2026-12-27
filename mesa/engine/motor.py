@@ -100,8 +100,8 @@ class Motor:
         hecho = self.ex.ordenes()[id_]["cantidad"]
         self.notas.append(f"{moneda}: {tipo}, {hecho:g} de {cantidad:g} ejecutado.")
 
-    def correr(self, objetivos):
-        """Una pasada completa. Devuelve la cuenta final."""
+    def correr(self, objetivos, congelar=False):
+        """Una pasada completa. Con `congelar`, solo cierra lo que quedó sin stop."""
         self.ex.poner_al_dia()
         inicial = self.cuenta()
         if guard.factor(guard.caida(inicial), guard.cargar_limites()) == 0 and not self.kill.exists():
@@ -116,11 +116,16 @@ class Motor:
             if o and o.peso * p["lado"] > 0:
                 mantener = abs(o.peso) * inicial.valor / self.medio(self.mercado.libro(moneda))
             sobra = p["cantidad"] - mantener
-            if mantener == 0:
+            if not guard.positivo(p["stop"]):
+                self.notas.append(f"{moneda}: la posición perdió su stop. Se cierra completa.")
+                self.pedir(moneda, -p["lado"], p["cantidad"], "cerrar")
+            elif congelar:
+                self.notas.append(f"{moneda}: faltan datos de hoy. La posición sigue igual, con su stop.")
+            elif mantener == 0:
                 self.pedir(moneda, -p["lado"], p["cantidad"], "cerrar")
             elif sobra * p["entrada"] >= self.config["minimo_por_orden"]:
                 self.pedir(moneda, -p["lado"], sobra, "reducir")
-        for moneda, o in sorted(objetivos.items()):
+        for moneda, o in sorted([] if congelar else objetivos.items()):
             if moneda in self.ex.posiciones():
                 continue
             if not o.nueva:

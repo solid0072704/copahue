@@ -250,7 +250,7 @@ def test_senal_nueva_y_senal_antigua():
 def test_senal_de_cartera():
     regla = lambda q: [ReglaCartera(q, lambda dia, _: {"A": .5} if dia == d(2) else {"B": -.5}
                                     if dia == d(5) else None, stop=.2)]
-    metas, _ = senal(regla)
+    metas = senal(regla)[0]
     assert metas["A"] == Objetivo(pytest.approx(.1), False, .2) and metas["B"] == Objetivo(-.1, True, .2)
 
 
@@ -258,8 +258,16 @@ def test_senal_de_cartera():
     ({"reglas": simple(1, None)}, "stop"), ({"reglas": simple(1), "ayer": d(6)}, "aprobado"),
     ({"reglas": simple(1), "fecha": "ayer"}, "no es de hoy")])
 def test_ante_la_duda_no_opera(argumentos, motivo):
-    metas, avisos = senal(**argumentos)
-    assert metas == {} and motivo in avisos[0]
+    metas, avisos, congelar = senal(**argumentos)
+    assert metas == {} and motivo in avisos[0] and congelar == (motivo != "stop")
+
+
+def test_sin_datos_conserva_la_posicion(mesa):
+    mesa.correr(SUBE)
+    mesa.m.t += 86400
+    motor = mo.Motor(CuentaPapel(mesa.c / "papel.json", mesa.m, CONFIG), mesa.m, CONFIG, [], {},
+                     mesa.c / "KILL", mesa.c / "guard.csv")
+    assert motor.correr({}, congelar=True).posiciones and "faltan datos" in motor.notas[0]
 
 
 def test_el_motor_no_puede_llegar_a_un_exchange():

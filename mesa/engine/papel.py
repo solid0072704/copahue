@@ -14,7 +14,7 @@ class CuentaPapel:
     def __init__(self, ruta, mercado, config):
         self.ruta, self.mercado, self.config = ruta, mercado, config
         self.estado = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {
-            "efectivo": config["cuenta_inicial"], "posiciones": {}, "ordenes": {}}
+            "efectivo": config["cuenta_inicial"], "funding_pagado": 0.0, "posiciones": {}, "ordenes": {}}
 
     def _guardar(self):
         temporal = self.ruta.with_suffix(".tmp")
@@ -42,13 +42,17 @@ class CuentaPapel:
         for moneda, p in list(self.estado["posiciones"].items()):
             salida = None
             for v in self.mercado.velas(moneda, p["revisado"], cerrado):
+                if p["stop"] is None:
+                    break
                 toco = v["minimo"] <= p["stop"] if p["lado"] > 0 else v["maximo"] >= p["stop"]
                 if toco:  # si abrió más allá del stop, se paga la apertura
                     salida = (v["momento"], (min if p["lado"] > 0 else max)(p["stop"], v["apertura"]))
                     break
             hasta = salida[0] if salida else ahora
             for momento, tasa in self.mercado.funding(moneda, p["funding_hasta"], hasta):
-                self.estado["efectivo"] -= p["lado"] * p["cantidad"] * p["entrada"] * tasa
+                pago = p["lado"] * p["cantidad"] * p["entrada"] * tasa
+                self.estado["efectivo"] -= pago
+                self.estado["funding_pagado"] += pago
                 p["funding_hasta"] = momento
             p["revisado"] = max(p["revisado"], cerrado)
             if salida:
