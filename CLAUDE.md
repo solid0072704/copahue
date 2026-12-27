@@ -34,7 +34,7 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | 05 Tester | ¿Funcionó antes? | Aprobada |
 | 06 Judge | ¿O fue solo suerte? | Aprobada |
 | 07 Allocator | ¿Cuánto dinero? | Aprobada |
-| 08 Guard | ¿Es segura esta orden? | Escrita, espera OK |
+| 08 Guard | ¿Es segura esta orden? | Aprobada |
 | 09 Execution | ¿Cuánto costará? | Pendiente |
 | 10 Auditor | ¿Sigue funcionando? | Pendiente |
 
@@ -119,7 +119,7 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - Si existe `mesa/KILL`, no sale ninguna orden, tampoco para cerrar. El Guard lo crea al caer 15% desde el máximo. Solo la persona dueña decide borrarlo.
 - Una orden que solo cierra o reduce una posición pasa aunque haya pérdida del día o caída, pero no con KILL ni con datos viejos.
 - El motor debe incluir en `posiciones` las órdenes enviadas y aún no ejecutadas, y verificar `mesa.risk.huella.intacta()` al partir.
-- Falta, con el OK de la persona dueña: sellar la huella (`python -m mesa.risk --sellar`) y bloquear la edición de `mesa/risk/` y `mesa/risk.sha256`, y la lectura de `.env`, en `.claude/settings.json`.
+- Con candado desde el 2026-12-27: la huella está en `mesa/risk.sha256`, y `.claude/settings.json` impide editar `mesa/risk/` y la huella. No modificarlos por otra vía, como Bash, ni volver a sellar sin el OK de la persona dueña.
 
 ## Pendientes
 

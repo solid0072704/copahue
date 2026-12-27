@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./mesa/risk/**)",
+      "Edit(./mesa/risk.sha256)",
+      "Read(./.env)"
+    ]
+  }
+}
