@@ -1,0 +1,12 @@
+regla,mercado,desde,hasta,operaciones,stops,aciertos_pct,bruto_pct,costo_pct,neto_pct,error_estandar_pct,veredicto
+funding,BTC,2023-05-12,2025-05-11,17,7,70.59,1.04,0.20,0.84,0.38,ver TOTAL
+funding,ETH,2023-05-12,2025-05-11,13,5,92.31,1.33,0.20,1.13,0.39,ver TOTAL
+funding,TOTAL,2023-05-12,2025-05-11,30,12,80.00,1.17,0.20,0.97,0.27,pasa
+momentum semanal,BTC,2020-08-19,2022-08-18,26,12,38.46,3.55,0.20,3.35,4.99,ver TOTAL
+momentum semanal,ETH,2020-08-19,2022-08-18,19,9,47.37,11.25,0.20,11.05,9.43,ver TOTAL
+momentum semanal,TOTAL,2020-08-19,2022-08-18,45,21,42.22,6.80,0.20,6.60,4.89,pasa
+pares,ETH/BTC,2020-08-19,2022-08-18,1,0,100.00,5.82,0.20,5.62,,no concluyente (pocas operaciones)
+reversión,ETH/BTC,2020-08-19,2022-08-18,73,12,47.95,-0.24,0.20,-0.44,0.53,descartada: no queda ganancia tras costos
+tendencia,BTC,2020-08-19,2022-08-18,3,1,66.67,12.85,0.20,12.65,19.13,ver TOTAL
+tendencia,ETH,2020-08-19,2022-08-18,4,2,50.00,-1.56,0.20,-1.76,12.36,ver TOTAL
+tendencia,TOTAL,2020-08-19,2022-08-18,7,3,57.14,4.61,0.20,4.41,10.22,no concluyente (pocas operaciones)

@@ -28,8 +28,8 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | Página | Pregunta que responde | Estado |
 |---|---|---|
 | 01 Chief | ¿Qué necesita decisión hoy? | Aprobada |
-| 02 Data | ¿Es real este precio? | Escrita, espera OK |
-| 03 Scout | ¿Hay una idea aquí? | Pendiente |
+| 02 Data | ¿Es real este precio? | Aprobada |
+| 03 Scout | ¿Hay una idea aquí? | Escrita, espera OK |
 | 04 Regime | ¿El mercado está en calma o agitado? | Pendiente |
 | 05 Tester | ¿Funcionó antes? | Pendiente |
 | 06 Judge | ¿O fue solo suerte? | Pendiente |
@@ -68,7 +68,15 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - Las filas con `con_operaciones` = 0 son anteriores al mercado propio de Hyperliquid: el precio es de referencia y el volumen no sirve.
 - Los precios descargados no se suben a git: el repositorio es público y las licencias de las fuentes limitan redistribuirlos.
 
+## Ideas (página 03)
+
+- `python -m mesa.scout` mide las reglas y escribe `mesa/reports/scout.csv`. Después, el agente `scout` escribe `ideas.md` (máximo 5) y registra los descartes en `ideas_descartadas.md`.
+- El Scout mide solo los primeros 24 meses de cada dato (precios hasta 2022-08-18, funding hasta 2025-05-11). Las revisiones del Tester deben empezar después de esas fechas.
+- El Judge cuenta como probadas todas las reglas de `ideas.md` y de `ideas_descartadas.md`.
+
 ## Pendientes
+
+- **Regla de funding.** Requiere comprar la moneda al contado además de vender el futuro. Confirmar que Hyperliquid y su testnet lo permiten para BTC y ETH antes de la página 09.
 
 - **Guardar los datos entre corridas.** La guía pide que cada corrida nocturna suba sus archivos a `main`, pero los precios no pueden ir a un repositorio público. Resolver antes de la página 10.
 - **Mínimos por orden.** Con US$1.000 las posiciones son pequeñas. Medir el mínimo de Hyperliquid antes de la página 07, y si una orden no lo alcanza, no operar: nunca subir el riesgo para llegar.
