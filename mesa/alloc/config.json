@@ -1,0 +1,6 @@
+{
+  "tope_por_estrategia": 0.35,
+  "correlacion_maxima": 0.70,
+  "fraccion_kelly": 0.25,
+  "minimo_dias_comunes": 60
+}

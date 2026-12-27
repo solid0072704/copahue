@@ -33,7 +33,7 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | 04 Regime | ¿El mercado está en calma o agitado? | Aprobada |
 | 05 Tester | ¿Funcionó antes? | Aprobada |
 | 06 Judge | ¿O fue solo suerte? | Aprobada |
-| 07 Allocator | ¿Cuánto dinero? | Pendiente |
+| 07 Allocator | ¿Cuánto dinero? | Escrita, espera OK |
 | 08 Guard | ¿Es segura esta orden? | Pendiente |
 | 09 Execution | ¿Cuánto costará? | Pendiente |
 | 10 Auditor | ¿Sigue funcionando? | Pendiente |
@@ -102,6 +102,14 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - Solo se opera lo que está en `winners.csv`. Si está vacío, todo queda en efectivo.
 - Reglas contadas al 2026-12-27: 12 (9 en `trials.csv` y 3 en `ideas_descartadas.md`). Ninguna aceptada. Cada regla nueva o cambiada suma una, también las versiones corregidas.
 - La marca de t, las 100 operaciones y los demás criterios no se bajan.
+
+## Reparto (página 07)
+
+- `python -m mesa.alloc` lee `winners.csv` y `regime.csv`, y escribe `mesa/reports/allocation.csv` (el plan para el motor de órdenes) y `allocation.md` (la explicación). Límites en `mesa/alloc/config.json`; pruebas en `tests/test_mesa_alloc.py`.
+- Las bajas se aplican solas. Entrar o subir necesita el OK de la persona dueña; después, el Chief corre `--aprobar`. El OK vale para esa versión de la regla.
+- La parte de una regla se multiplica por el promedio de los tamaños del Regime de sus monedas. Sin un tamaño vigente para hoy, recibe 0%.
+- Las correlaciones se recalculan en cada corrida: correrlo al menos una vez por semana.
+- Al 2026-12-27 no hay reglas aprobadas: 100% en efectivo.
 
 ## Pendientes
 
