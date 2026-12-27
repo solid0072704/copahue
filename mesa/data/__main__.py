@@ -52,7 +52,7 @@ def main():
         segundas = {f: leer(crudo / f"{f}_{moneda}.csv") for f in verificar.PRIORIDAD}
         precios, malos = verificar.verificar_precios(filas, segundas, config, hasta, activo["baja"])
         pagos = leer(crudo / f"funding_{moneda}.csv")
-        funding, malos_f = verificar.verificar_funding(pagos, hasta)
+        funding, malos_f = verificar.verificar_funding(pagos, min(hasta, activo["baja"] or hasta))
 
         escribir(CARPETA / "clean" / f"precio_{moneda}.csv",
                  COLUMNAS_PRECIO + COMPARACION + ["atipico_confirmado", "con_operaciones"], precios)

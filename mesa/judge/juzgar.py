@@ -12,7 +12,7 @@ Una regla se ACEPTA solo si cumple todo:
 from statistics import NormalDist
 
 from ..lab import __main__ as lab
-from ..lab.motor import correr, medir, sumar
+from ..lab.motor import medir, sumar
 
 MARCA_MINIMA = 3.0
 MINIMO_OPERACIONES = 100
@@ -57,12 +57,12 @@ def ordenes(modulo, datos, desde, hasta, config):
     for regla in modulo.reglas(datos):
         lista = []
 
-        def anotar(dia, posicion, entrada, decidir=regla.decidir, lista=lista):
-            orden = decidir(dia, posicion, entrada)
+        def anotar(dia, *resto, decidir=regla.decidir, lista=lista):
+            orden = decidir(dia, *resto)
             if desde <= dia <= hasta:
                 lista.append((dia, orden))
             return orden
-        correr(regla._replace(decidir=anotar), desde, hasta, config["costo_por_lado"])
+        lab.simular(regla._replace(decidir=anotar), desde, hasta, config["costo_por_lado"])
         listas.append(lista)
     return listas
 
@@ -78,7 +78,7 @@ def invertir_futuro(datos, corte):
     def serie(s, cambio):
         return {m: {d: v if d <= corte else cambio(v) for d, v in dias.items()} for m, dias in s.items()}
     return lab.Datos(serie(datos.precios, precio), serie(datos.contado, precio),
-                     serie(datos.funding, lambda v: -v - 0.001))
+                     serie(datos.funding, lambda v: -v - 0.001), datos.inicio)
 
 
 def mira_el_futuro(modulo, datos, desde, hasta, config, cortes=20):

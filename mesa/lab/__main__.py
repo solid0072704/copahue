@@ -12,6 +12,7 @@ from collections import namedtuple
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from .cartera import ReglaCartera, correr_cartera
 from .motor import Pierna, Regla, combinar, correr, medir, sumar
 
 LAB = Path(__file__).parent
@@ -19,7 +20,9 @@ MESA = LAB.parent
 TRIALS = MESA / "reports" / "trials.csv"
 COLUMNAS = ["corrida_utc", "regla", "version", "tipo", "desde", "hasta", "dias", "operaciones",
             "retorno_anual_pct", "volatilidad_pct", "sharpe", "t", "peor_caida_pct", "efectivo_pct", "motor"]
-Datos = namedtuple("Datos", "precios contado funding")
+# inicio: primer día con operaciones propias en el exchange, por moneda.
+Datos = namedtuple("Datos", "precios contado funding inicio", defaults=({},))
+ORIGINALES = ("BTC", "ETH")
 
 
 def leer(ruta):
@@ -28,9 +31,11 @@ def leer(ruta):
 
 
 def cargar(con_bloqueados=False):
-    precios, contado, funding = {}, {}, {}
-    for moneda in ("BTC", "ETH"):
+    precios, contado, funding, inicio = {}, {}, {}, {}
+    activos = json.loads((MESA / "data" / "config.json").read_text(encoding="utf-8"))["activos"]
+    for moneda in (a["moneda"] for a in activos):
         filas = leer(MESA / "data" / "clean" / f"precio_{moneda}.csv")
+        inicio[moneda] = min(f["fecha"] for f in filas if f["con_operaciones"] == "1")
         if con_bloqueados:  # solo para medir cuánto pesa su ausencia, nunca para aprobar
             filas += [f for f in leer(MESA / "data" / "blocked" / f"precio_{moneda}.csv")
                       if f["revision"] in ("3", "4") and f["segundo_cierre"]]
@@ -40,7 +45,19 @@ def cargar(con_bloqueados=False):
         contado[moneda] = {f["fecha"]: {"cierre": float(f["segundo_cierre"])} for f in filas}
         funding[moneda] = {f["fecha"]: float(f["funding_dia"])
                            for f in leer(MESA / "data" / "clean" / f"funding_{moneda}.csv")}
-    return Datos(precios, contado, funding)
+    return Datos(precios, contado, funding, inicio)
+
+
+def universo(modulo, datos):
+    """Las primeras reglas usan BTC y ETH; las que dicen MONEDAS = "todas", el grupo completo."""
+    if getattr(modulo, "MONEDAS", None) == "todas":
+        return datos
+    return Datos(*({m: s[m] for m in ORIGINALES if m in s} for s in datos))
+
+
+def primer_dia(modulo, datos):
+    series = datos.funding if modulo.DATO_LIMITANTE == "funding" else datos.precios
+    return getattr(modulo, "PRIMERO", None) or max(min(s) for s in series.values())
 
 
 def sumar_meses(dia, meses):
@@ -71,18 +88,22 @@ def comprar_y_mantener(datos):
             for m in datos.precios]
 
 
+def simular(regla, *argumentos):
+    return (correr_cartera if isinstance(regla, ReglaCartera) else correr)(regla, *argumentos)
+
+
 def probar(reglas, desde, hasta, config, **cambios):
     c = {**config, **cambios}
-    return combinar([correr(r, desde, hasta, c["costo_por_lado"], c["efectivo_anual"]) for r in reglas])
+    return combinar([simular(r, desde, hasta, c["costo_por_lado"], c["efectivo_anual"]) for r in reglas])
 
 
 def main():
     config = json.loads((LAB / "config.json").read_text(encoding="utf-8"))
-    datos, todos = cargar(), cargar(con_bloqueados=True)
+    completos, con_bloqueados = cargar(), cargar(con_bloqueados=True)
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    ultimo = min(max(p) for p in datos.precios.values())
+    ultimo = min(max(completos.precios[m]) for m in ORIGINALES)
     segunda = config["segunda_revision_desde"]
-    motor = hashlib.sha256((LAB / "motor.py").read_bytes()).hexdigest()[:10]
+    motor = hashlib.sha256((LAB / "motor.py").read_bytes() + (LAB / "cartera.py").read_bytes()).hexdigest()[:10]
     filas = []
 
     def anotar(regla, version, tipo, desde, hasta, resultado, efectivo=config["efectivo_anual"]):
@@ -96,8 +117,8 @@ def main():
     for ruta in sorted((LAB / "strategies").glob("[!_]*.py")):
         modulo = importlib.import_module(f"mesa.lab.strategies.{ruta.stem}")
         version = hashlib.sha256(ruta.read_bytes()).hexdigest()[:10]
-        series = datos.funding if modulo.DATO_LIMITANTE == "funding" else datos.precios
-        tramos = revisiones(max(min(s) for s in series.values()), config)
+        datos, todos = universo(modulo, completos), universo(modulo, con_bloqueados)
+        tramos = revisiones(primer_dia(modulo, datos), config)
         desde, hasta = tramos[0][0], tramos[-1][1]
         # Los números de las reglas son fijos, así que los tramos seguidos se corren unidos.
         unido = probar(modulo.reglas(datos), desde, hasta, config)

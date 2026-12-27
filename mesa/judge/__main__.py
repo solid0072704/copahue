@@ -22,7 +22,7 @@ GANADORAS = ["regla", "version", "desde", "hasta", "operaciones", "sharpe", "t",
 def desde_crudo():
     """Vuelve a revisar los datos crudos, sin usar lo que dejó el Data Agent."""
     config = json.loads((MESA / "data" / "config.json").read_text(encoding="utf-8"))
-    precios, contado, funding = {}, {}, {}
+    precios, contado, funding, inicio = {}, {}, {}, {}
     for activo in config["activos"]:
         m, crudo = activo["moneda"], MESA / "data" / "crudo"
         filas = lab.leer(crudo / f"precio_{m}.csv")
@@ -31,10 +31,12 @@ def desde_crudo():
         limpias, _ = verificar.verificar_precios(filas, segundas, config, hasta, activo["baja"])
         precios[m] = {f["fecha"]: {c: float(f[c]) for c in ("apertura", "maximo", "minimo", "cierre")}
                       for f in limpias}
+        inicio[m] = min(f["fecha"] for f in limpias if f["con_operaciones"])
         contado[m] = {f["fecha"]: {"cierre": float(f["segundo_cierre"])} for f in limpias}
-        pagos, _ = verificar.verificar_funding(lab.leer(crudo / f"funding_{m}.csv"), hasta)
+        pagos, _ = verificar.verificar_funding(lab.leer(crudo / f"funding_{m}.csv"),
+                                               min(hasta, activo["baja"] or hasta))
         funding[m] = {f["fecha"]: float(f["funding_dia"]) for f in pagos}
-    return lab.Datos(precios, contado, funding)
+    return lab.Datos(precios, contado, funding, inicio)
 
 
 def main():
@@ -61,7 +63,7 @@ def main():
             veredictos[clave] = "RECHAZADA", "no tiene una corrida de revisión válida"
         else:
             (modulo, ruta), (linea, fila) = modulos[clave], ultima[clave]
-            veredicto, motivos, m = juzgar.juzgar(modulo, fila, datos, config, n)
+            veredicto, motivos, m = juzgar.juzgar(modulo, fila, lab.universo(modulo, datos), config, n)
             veredictos[clave] = veredicto, "; ".join(motivos) or "cumple los 7 criterios"
             print(f"{veredicto}: {clave[0]} (trials.csv, línea {linea}; {ruta.relative_to(MESA.parent)})")
             for motivo in motivos:

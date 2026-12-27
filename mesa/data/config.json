@@ -1,7 +1,21 @@
 {
   "activos": [
     {"moneda": "BTC", "coingecko": "bitcoin", "coinmetrics": "btc", "baja": null},
-    {"moneda": "ETH", "coingecko": "ethereum", "coinmetrics": "eth", "baja": null}
+    {"moneda": "ETH", "coingecko": "ethereum", "coinmetrics": "eth", "baja": null},
+    {"moneda": "BNB", "coingecko": "binancecoin", "coinmetrics": "bnb", "baja": null},
+    {"moneda": "LTC", "coingecko": "litecoin", "coinmetrics": "ltc", "baja": null},
+    {"moneda": "DOGE", "coingecko": "dogecoin", "coinmetrics": "doge", "baja": null},
+    {"moneda": "CRV", "coingecko": "curve-dao-token", "coinmetrics": "crv", "baja": null},
+    {"moneda": "LDO", "coingecko": "lido-dao", "coinmetrics": "ldo", "baja": null},
+    {"moneda": "LINK", "coingecko": "chainlink", "coinmetrics": "link", "baja": null},
+    {"moneda": "SNX", "coingecko": "havven", "coinmetrics": "snx", "baja": null},
+    {"moneda": "XRP", "coingecko": "ripple", "coinmetrics": "xrp", "baja": null},
+    {"moneda": "BCH", "coingecko": "bitcoin-cash", "coinmetrics": "bch", "baja": null},
+    {"moneda": "AAVE", "coingecko": "aave", "coinmetrics": "aave", "baja": null},
+    {"moneda": "COMP", "coingecko": "compound-governance-token", "coinmetrics": "comp", "baja": null},
+    {"moneda": "MKR", "coingecko": "maker", "coinmetrics": "mkr", "baja": "2025-09-05"},
+    {"moneda": "TRX", "coingecko": "tron", "coinmetrics": "trx", "baja": null},
+    {"moneda": "UNI", "coingecko": "uniswap", "coinmetrics": "uni", "baja": null}
   ],
   "diferencia_maxima": 0.005,
   "puntaje_atipico_maximo": 3.5,

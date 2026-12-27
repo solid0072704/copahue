@@ -85,7 +85,8 @@ def verificar_precios(filas, segundas, config, hasta, baja=None):
 
     por_fecha = defaultdict(list)
     for fila in filas:
-        por_fecha[fila["fecha"]].append(fila)
+        if not baja or fila["fecha"] <= baja:  # tras la baja ya no hay mercado
+            por_fecha[fila["fecha"]].append(fila)
     if not por_fecha:
         return limpias, bloqueadas
 
@@ -157,7 +158,7 @@ def verificar_funding(filas, hasta, tope=0.04):
     inicio_horario = min((d for d, p in por_dia.items() if any(h % 8 for h, *_ in p)),
                          default="9999-12-31")
     primero = min(por_dia)
-    for dia in dias_entre(primero, hasta):
+    for dia in dias_entre(primero, hasta):  # lo posterior a `hasta` queda fuera
         pagos = por_dia.get(dia, [])
         esperados = 24 if dia >= inicio_horario else 3
         if len(pagos) == esperados:
