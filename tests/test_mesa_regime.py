@@ -22,8 +22,8 @@ def serie(volatilidad, dias=60):
 
 
 @pytest.mark.parametrize("vol,tamano,etiqueta", [
-    (.05, 1, "calma"), (.10, 1, "calma"), (.15, .667, "normal"),
-    (.20, .50, "agitado"), (.40, .25, "agitado")])
+    (.05, 1, "calma"), (.10, 1, "calma"), (.15, .667, "calma"), (.20, .50, "calma"),
+    (.40, .25, "calma"), (.55, .182, "normal"), (.70, .143, "agitado"), (.90, .111, "agitado")])
 def test_tabla_de_la_guia(vol, tamano, etiqueta):
     f = c.calcular(serie(vol), CONFIG)[-1]
     assert f["volatilidad"] == pytest.approx(vol)

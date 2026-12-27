@@ -1,7 +1,7 @@
 {
   "volatilidad_objetivo": 0.10,
-  "limite_calma": 0.10,
-  "limite_agitado": 0.20,
+  "limite_calma": 0.40,
+  "limite_agitado": 0.70,
   "peso_pasado": 0.94,
   "dias_partida": 30
 }

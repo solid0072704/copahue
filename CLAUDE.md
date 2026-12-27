@@ -30,8 +30,8 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | 01 Chief | ¿Qué necesita decisión hoy? | Aprobada |
 | 02 Data | ¿Es real este precio? | Aprobada |
 | 03 Scout | ¿Hay una idea aquí? | Aprobada |
-| 04 Regime | ¿El mercado está en calma o agitado? | Escrita, espera OK |
-| 05 Tester | ¿Funcionó antes? | Pendiente |
+| 04 Regime | ¿El mercado está en calma o agitado? | Aprobada |
+| 05 Tester | ¿Funcionó antes? | Escrita, espera OK |
 | 06 Judge | ¿O fue solo suerte? | Pendiente |
 | 07 Allocator | ¿Cuánto dinero? | Pendiente |
 | 08 Guard | ¿Es segura esta orden? | Pendiente |
@@ -77,12 +77,20 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 ## Tamaño (página 04)
 
 - `python -m mesa.regime` escribe `mesa/reports/regime.csv` (una fila por moneda y día) y `regime.html`. Los límites están en `mesa/regime/config.json`.
+- Etiquetas aprobadas por la persona dueña: calma hasta 40% de volatilidad, agitado desde 70% (la guía decía 10% y 20%). El objetivo de volatilidad sigue en 10%.
 - Usar la fila de un día solo desde su `vale_desde`.
 - Con `precio_aprobado` = 0 se repite el tamaño anterior; no significa que el día haya sido tranquilo.
 
+## Pruebas (página 05)
+
+- `python -m mesa.lab` prueba cada archivo de `mesa/lab/strategies/` y agrega filas a `mesa/reports/trials.csv`, que nunca se borra ni se edita. Demora segundos; sus pruebas están en `tests/test_mesa_lab.py`.
+- `tipo` = `revision` es el resultado que evalúa el Judge. `tramo` lo divide en partes de 6 meses, `segunda revision` parte el 2026-11-01, y `sensibilidad` y `referencia` son solo contexto.
+- `version` identifica el archivo de la regla: si cambia, es una regla nueva. Ignorar las filas cuyo `motor` empieza con «error»: son de un simulador con fallas ya corregidas.
+- El Sharpe descuenta lo que habría rendido el efectivo mientras hay una posición abierta: 4% anual, un supuesto en `mesa/lab/config.json`.
+- Las reglas se prueban con tamaño completo, sin el ajuste del Regime.
+
 ## Pendientes
 
-- **Límites de las etiquetas.** Con 10% y 20%, casi todos los días de BTC y ETH salen «agitado» y la etiqueta no distingue nada. La persona dueña decide si se cambian; el tamaño no depende de ellas.
 
 - **Regla de funding.** Requiere comprar la moneda al contado además de vender el futuro. Confirmar que Hyperliquid y su testnet lo permiten para BTC y ETH antes de la página 09.
 

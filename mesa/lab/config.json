@@ -1,0 +1,8 @@
+{
+  "meses_practica": 24,
+  "meses_revision": 6,
+  "dias_separacion": 5,
+  "segunda_revision_desde": "2026-11-01",
+  "costo_por_lado": 0.001,
+  "efectivo_anual": 0.04
+}
