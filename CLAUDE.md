@@ -36,7 +36,7 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | 07 Allocator | ¿Cuánto dinero? | Aprobada |
 | 08 Guard | ¿Es segura esta orden? | Aprobada |
 | 09 Execution | ¿Cuánto costará? | Aprobada con cuenta en papel local, sin testnet |
-| 10 Auditor | ¿Sigue funcionando? | Escrita, espera OK |
+| 10 Auditor | ¿Sigue funcionando? | Aprobada |
 
 Camino de una idea: 02 → 03 → 05 → 06 → 07 → 09 → 08 → exchange → 10, y las lecciones vuelven a 03. El 04 define el tamaño que usa el 07.
 
@@ -58,7 +58,7 @@ Nunca:
 
 ## Informe de la mañana
 
-Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló, la ganancia o pérdida, y una sola pregunta para la persona dueña.
+Una página en `mesa/reports/brief.md`, lista antes de las 07:30 porque la genera la corrida nocturna: qué se probó, qué falló, la ganancia o pérdida, y una sola pregunta para la persona dueña.
 
 ## Datos (página 02)
 
@@ -146,7 +146,7 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - Baja los precios de nuevo cada vez, así que no hace falta guardarlos ni publicarlos. Omite el funding: solo se necesita para probar reglas que lo usan, y se baja con `python -m mesa.data`.
 - Al terminar se suben solo los archivos de `mesa/reports/`. La cuenta en papel vive ahí: sin subirlos, la corrida siguiente empieza de cero.
 - No probar reglas viejas cada noche con `mesa.lab`: los datos nuevos no cambian su revisión.
-- Todavía no está programada: espera el OK de la persona dueña.
+- Programada desde el 2026-12-27, todos los días a las 00:23 UTC, con el OK de la persona dueña. Trabaja y sube en la rama `claude/jolly-mccarthy-3irm81`; si la mesa pasa a `main`, hay que cambiar la rama en la tarea programada.
 
 ## Pendientes
 
