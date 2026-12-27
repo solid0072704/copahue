@@ -35,7 +35,7 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | 06 Judge | ¿O fue solo suerte? | Aprobada |
 | 07 Allocator | ¿Cuánto dinero? | Aprobada |
 | 08 Guard | ¿Es segura esta orden? | Aprobada |
-| 09 Execution | ¿Cuánto costará? | Pendiente |
+| 09 Execution | ¿Cuánto costará? | Escrita con cuenta en papel local, espera OK |
 | 10 Auditor | ¿Sigue funcionando? | Pendiente |
 
 Camino de una idea: 02 → 03 → 05 → 06 → 07 → 09 → 08 → exchange → 10, y las lecciones vuelven a 03. El 04 define el tamaño que usa el 07.
@@ -121,10 +121,20 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - El motor debe incluir en `posiciones` las órdenes enviadas y aún no ejecutadas, y verificar `mesa.risk.huella.intacta()` al partir.
 - Con candado desde el 2026-12-27: la huella está en `mesa/risk.sha256`, y `.claude/settings.json` impide editar `mesa/risk/` y la huella. No modificarlos por otra vía, como Bash, ni volver a sellar sin el OK de la persona dueña.
 
+## Motor de órdenes (página 09)
+
+- `python -m mesa.engine` hace una pasada: verifica la huella del Guard, aplica stops y funding, cierra o reduce y después abre. Pruebas: `tests/test_mesa_engine.py`.
+- Hoy solo existe la **cuenta en papel local** (`mesa/engine/papel.py`): dinero ficticio contra las órdenes en espera reales de Hyperliquid. No usa claves y no puede enviar nada a un exchange.
+- Escribe en `mesa/reports/`: `fills.csv` (cada ejecución), `cuenta.csv` (valor diario), `cuenta_papel.json` (la cuenta; no editarla) y `ejecucion.md` (el resumen).
+- `precio_planeado` es el precio medio al decidir. `costo_estimado_pct` usa la regla de la guía: movimiento diario por raíz de tamaño sobre volumen.
+- Una orden por tipo, moneda y día. Nunca agranda ni invierte una posición, y abre solo con una señal del último cierre. En eso opera menos que las pruebas del Tester.
+- Solo opera reglas con stop por moneda. Carry relativo, reversión, pares y funding no lo tienen: necesitarían una versión nueva, que cuenta como otra regla.
+- Mínimo por orden: US$10, según la documentación de Hyperliquid. Comisión: 0,045%, la publicada para una cuenta nueva.
+- **Testnet:** su dinero de prueba exige haber depositado antes dinero real en la red principal con la misma dirección. No está conectada; lo decide la persona dueña. No tiene LTC, CRV, LINK, XRP, BCH, TRX ni UNI.
+
 ## Pendientes
 
 - **Regla de funding.** Requiere comprar la moneda al contado además de vender el futuro. Confirmar que Hyperliquid y su testnet lo permiten para BTC y ETH antes de la página 09.
 
 - **Guardar los datos entre corridas.** La guía pide que cada corrida nocturna suba sus archivos a `main`, pero los precios no pueden ir a un repositorio público. Resolver antes de la página 10.
-- **Mínimos por orden.** Con US$1.000 las posiciones son pequeñas. Varias fuentes de terceros indican un mínimo de US$10 por orden en Hyperliquid; confirmarlo en la testnet antes de la primera orden de la página 09, y si una orden no lo alcanza, no operar: nunca subir el riesgo para llegar.
 - **Red.** No rodear bloqueos de red o de ubicación con proxies, VPN ni espejos.

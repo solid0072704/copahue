@@ -1,0 +1,7 @@
+{
+  "cuenta_inicial": 1000.0,
+  "minimo_por_orden": 10.0,
+  "maximo_del_volumen": 0.01,
+  "deslizamiento_maximo": 0.001,
+  "comision": 0.00045
+}
