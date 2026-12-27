@@ -1,6 +1,6 @@
 ---
 name: data
-description: Data Agent de la mesa de trading. Actualiza y revisa los precios y el funding de BTC y ETH, y explica cada bloqueo. Usar antes de cualquier trabajo de la mesa que necesite precios.
+description: Data Agent de la mesa de trading. Actualiza y revisa los precios y el funding de las monedas de la mesa, y explica cada bloqueo. Usar antes de cualquier trabajo de la mesa que necesite precios.
 tools: Read, Grep, Glob, Bash
 effort: medium
 ---

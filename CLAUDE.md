@@ -13,7 +13,7 @@ La persona dueña decide; no programa, así que hay que explicarle todo en lengu
 
 | Pregunta | Respuesta |
 |---|---|
-| Mercados | BTC y ETH |
+| Mercados | 16 monedas de Hyperliquid, lista en `mesa/data/config.json` (al inicio solo BTC y ETH) |
 | Plazo | Una decisión al día, con el cierre diario UTC |
 | Exchange | Hyperliquid, solo testnet al principio (reemplazó a Binance, que bloquea el entorno en la nube) |
 | Cuenta en papel | US$1.000 |
@@ -32,7 +32,7 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | 03 Scout | ¿Hay una idea aquí? | Aprobada |
 | 04 Regime | ¿El mercado está en calma o agitado? | Aprobada |
 | 05 Tester | ¿Funcionó antes? | Aprobada |
-| 06 Judge | ¿O fue solo suerte? | Escrita, espera OK |
+| 06 Judge | ¿O fue solo suerte? | Aprobada |
 | 07 Allocator | ¿Cuánto dinero? | Pendiente |
 | 08 Guard | ¿Es segura esta orden? | Pendiente |
 | 09 Execution | ¿Cuánto costará? | Pendiente |
@@ -68,10 +68,17 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - Las filas con `con_operaciones` = 0 son anteriores al mercado propio de Hyperliquid: el precio es de referencia y el volumen no sirve.
 - Los precios descargados no se suben a git: el repositorio es público y las licencias de las fuentes limitan redistribuirlos.
 
+## Monedas
+
+- Son todas las que Hyperliquid listaba al 2023-08-31 y que tienen una segunda fuente con historia larga. Incluye MKR, retirada. No agregar ni quitar una por cómo rindió.
+- Las reglas con `MONEDAS = "todas"` usan las 16; las cuatro primeras siguen con BTC y ETH.
+- La primera descarga completa demora unos 40 minutos por el límite de pedidos de Hyperliquid; las siguientes solo traen lo nuevo.
+
 ## Ideas (página 03)
 
 - `python -m mesa.scout` mide las reglas y escribe `mesa/reports/scout.csv`. Después, el agente `scout` escribe `ideas.md` (máximo 5) y registra los descartes en `ideas_descartadas.md`.
-- El Scout mide solo los primeros 24 meses de cada dato (precios hasta 2022-08-18, funding hasta 2025-05-11). Las revisiones del Tester deben empezar después de esas fechas.
+- El Scout mide solo el período de práctica de 24 meses de cada regla, indicado en `ideas.md`. Las revisiones del Tester empiezan después.
+- Escribir y subir la definición de una regla antes de medirla.
 - El Judge cuenta como probadas todas las reglas de `ideas.md` y de `ideas_descartadas.md`.
 
 ## Tamaño (página 04)
@@ -93,7 +100,7 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 
 - `python -m mesa.judge` rehace todo desde `mesa/data/crudo/` y muestra los veredictos. El agente `judge` no escribe: el Chief guarda con `--guardar`, que genera `mesa/reports/veredictos.csv` y `winners.csv`.
 - Solo se opera lo que está en `winners.csv`. Si está vacío, todo queda en efectivo.
-- Reglas contadas al 2026-12-27: 7 (4 en `trials.csv` y 3 en `ideas_descartadas.md`). Cada regla nueva o cambiada suma una, también las versiones corregidas.
+- Reglas contadas al 2026-12-27: 12 (9 en `trials.csv` y 3 en `ideas_descartadas.md`). Ninguna aceptada. Cada regla nueva o cambiada suma una, también las versiones corregidas.
 - La marca de t, las 100 operaciones y los demás criterios no se bajan.
 
 ## Pendientes

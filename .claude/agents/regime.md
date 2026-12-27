@@ -1,6 +1,6 @@
 ---
 name: regime
-description: Regime Agent de la mesa de trading. Mide la volatilidad de BTC y ETH, fija el tamaño de 0 a 100% y explica en una línea por qué cambió. No predice dirección.
+description: Regime Agent de la mesa de trading. Mide la volatilidad de las monedas de la mesa, fija el tamaño de 0 a 100% y explica en una línea por qué cambió. No predice dirección.
 tools: Read, Grep, Glob, Bash
 effort: medium
 ---

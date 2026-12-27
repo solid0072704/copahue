@@ -1,6 +1,6 @@
 # Ideas para el Tester
 
-**Reglas 1 a 4: rechazadas por el Judge el 2026-12-27.** Las reglas 5 a 9 están al final.
+**Reglas 1 a 4: rechazadas por el Judge el 2026-12-27.** Las reglas 5 a 9, con 16 monedas, están al final y también fueron rechazadas ese día. No queda ninguna idea pendiente de prueba.
 
 Fecha: 2026-12-27. Cuatro reglas; una quinta (reversión) se descartó: ver `ideas_descartadas.md`.
 
