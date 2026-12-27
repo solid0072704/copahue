@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regime: últimos 12 meses</title>
+<style>
+:root{color-scheme:light;--fondo:#fff;--texto:#191919;--suave:#666;--linea:#e6e6e6;--s1:#257de0;--s2:#f47230}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#191919;--texto:#efefef;--suave:#9c9c9c;--linea:#333;--s1:#338ced;--s2:#e76624}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:15px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 0}p{margin:0 0 8px;color:var(--suave)}
+.hoy{display:flex;flex-wrap:wrap;gap:12px 40px;margin:16px 0 0}
+.hoy b{display:block;font-size:28px;line-height:1.2}.hoy span{color:var(--suave)}
+.clave{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.leyenda{margin:16px 0 0;color:var(--suave)}.leyenda span{margin-right:18px}
+.marco{position:relative}svg{display:block;width:100%;height:auto;touch-action:pan-y;outline-offset:2px}
+svg text{fill:var(--suave);font-size:12px}
+.globo{position:absolute;pointer-events:none;background:var(--fondo);border:1px solid var(--linea);border-radius:6px;padding:8px 10px;font-size:13px;box-shadow:0 2px 8px #0002;white-space:nowrap}
+.globo div b{margin-right:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--linea);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;margin-top:24px}.tabla{overflow-x:auto}
+</style></head><body><main>
+<h1>Regime: qué tan agitado está el mercado</h1><p id="sub"></p>
+<div class="hoy" id="hoy"></div><div class="leyenda" id="leyenda"></div>
+<h2>Volatilidad anual</h2><p>Cuánto se mueve el precio. Desde la línea «agitado» hacia arriba, el día se marca así.</p><div class="marco" id="g1"></div>
+<h2>Tamaño de la posición</h2><p>Objetivo dividido por volatilidad: 100% sería el tamaño completo.</p><div class="marco" id="g2"></div>
+<details><summary>Ver tabla (último día de cada mes)</summary><div class="tabla"><table id="tabla"></table></div></details>
+</main><script>
+const D=/*DATOS*/null,C=/*CONFIG*/null;
+const M=Object.keys(D),color=["var(--s1)","var(--s2)"],F=D[M[0]].map(f=>f[0]),N=F.length;
+const pct=x=>String(Math.round(x))+"%",mes=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const legible=f=>+f.slice(8)+" "+mes[+f.slice(5,7)-1]+" "+f.slice(0,4);
+const el=(t,a={},p,txt)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p&&p.append(e);return e};
+const sv=(t,a,p,txt)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e};
+const id=x=>document.getElementById(x);
+id("sub").textContent=`${legible(F[0])} a ${legible(F[N-1])}. Objetivo de volatilidad: ${pct(C.volatilidad_objetivo*100)} al año.`;
+M.forEach((m,i)=>{const u=D[m][N-1],d=el("div",{},id("hoy"));el("span",{},d,m+", tamaño vigente");el("b",{},d,pct(u[2]));el("span",{},d,`volatilidad ${pct(u[1])}, ${u[3]}`);
+ const s=el("span",{},id("leyenda"));el("i",{class:"clave",style:"background:"+color[i]},s);s.append(m)});
+const marcos=[];
+function dibujar(){marcos.length=0;["g1","g2"].forEach((g,j)=>grafico(id(g),j+1,j?100:null,j?[]:[[C.limite_calma*100,"calma"],[C.limite_agitado*100,"agitado"]]))}
+function grafico(caja,col,max,limites){
+ caja.replaceChildren();const W=Math.max(320,caja.clientWidth),H=250,L=44,R=12,T=14,B=26;
+ if(!max)max=Math.ceil(Math.max(...M.flatMap(m=>D[m].map(f=>f[col])))/20)*20;
+ const x=i=>L+(W-L-R)*i/(N-1),y=v=>T+(H-T-B)*(1-v/max);
+ const s=sv("svg",{viewBox:`0 0 ${W} ${H}`,tabindex:0,role:"img","aria-label":col==1?"Volatilidad anual por día":"Tamaño de la posición por día"},caja);
+ const paso=max>100?40:max/4;
+ for(let v=0;v<=max;v+=paso){sv("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--linea)"},s);sv("text",{x:L-8,y:y(v)+4,"text-anchor":"end"},s,pct(v))}
+ const cada=W<600?3:1;let k=0;F.forEach((f,i)=>{if(f.endsWith("-01")&&k++%cada==0&&x(i)<W-20)sv("text",{x:x(i),y:H-6,"text-anchor":"middle"},s,mes[+f.slice(5,7)-1])});
+ limites.forEach(([v,t])=>{sv("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--suave)","stroke-dasharray":"4 4"},s);sv("text",{x:L+4,y:y(v)+13},s,`${t}: ${pct(v)}`)});
+ M.forEach((m,i)=>sv("polyline",{points:D[m].map((f,q)=>x(q).toFixed(1)+","+y(f[col]).toFixed(1)).join(" "),fill:"none",stroke:color[i],"stroke-width":2,"stroke-linejoin":"round"},s));
+ const guia=sv("line",{y1:T,y2:H-B,stroke:"var(--suave)",visibility:"hidden"},s),pts=M.map((m,i)=>sv("circle",{r:4,fill:color[i],stroke:"var(--fondo)","stroke-width":2,visibility:"hidden"},s));
+ const globo=el("div",{class:"globo",hidden:""},caja);let actual=N-1;
+ const mostrar=q=>{actual=q=Math.max(0,Math.min(N-1,q));guia.setAttribute("x1",x(q));guia.setAttribute("x2",x(q));guia.setAttribute("visibility","visible");
+  pts.forEach((c,i)=>{c.setAttribute("cx",x(q));c.setAttribute("cy",y(D[M[i]][q][col]));c.setAttribute("visibility","visible")});
+  globo.replaceChildren();globo.hidden=false;el("div",{},globo,legible(F[q]));
+  M.forEach((m,i)=>{const f=D[m][q],d=el("div",{},globo);el("i",{class:"clave",style:"background:"+color[i]},d);el("b",{},d,pct(f[col]));d.append(m+(f[4]?"":" (precio bloqueado)"))});
+  const e=s.getBoundingClientRect().width/W,px=x(q)*e;globo.style.top="8px";globo.style.left=Math.max(0,px+globo.offsetWidth+16>W*e?px-globo.offsetWidth-12:px+12)+"px"};
+ const ocultar=()=>{globo.hidden=true;[guia,...pts].forEach(e=>e.setAttribute("visibility","hidden"))};
+ s.onpointermove=s.onpointerdown=e=>{const r=s.getBoundingClientRect();mostrar(Math.round(((e.clientX-r.left)*W/r.width-L)/(W-L-R)*(N-1)))};
+ s.onpointerleave=ocultar;s.onblur=ocultar;s.onfocus=()=>mostrar(actual);
+ s.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mostrar(actual+d)}};
+}
+const t=id("tabla"),h=el("tr",{},t);["Fecha",...M.flatMap(m=>[m+" volatilidad",m+" tamaño"])].forEach(c=>el("th",{},h,c));
+F.forEach((f,i)=>{if(i==N-1||F[i+1].endsWith("-01")){const r=el("tr",{},t);el("td",{},r,legible(f));M.forEach(m=>{el("td",{},r,pct(D[m][i][1]));el("td",{},r,pct(D[m][i][2]))})}});
+let ancho=0;new ResizeObserver(()=>{const a=id("g1").clientWidth;if(a!=ancho){ancho=a;dibujar()}}).observe(id("g1"));
+</script></body></html>

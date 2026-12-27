@@ -29,8 +29,8 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 |---|---|---|
 | 01 Chief | ¿Qué necesita decisión hoy? | Aprobada |
 | 02 Data | ¿Es real este precio? | Aprobada |
-| 03 Scout | ¿Hay una idea aquí? | Escrita, espera OK |
-| 04 Regime | ¿El mercado está en calma o agitado? | Pendiente |
+| 03 Scout | ¿Hay una idea aquí? | Aprobada |
+| 04 Regime | ¿El mercado está en calma o agitado? | Escrita, espera OK |
 | 05 Tester | ¿Funcionó antes? | Pendiente |
 | 06 Judge | ¿O fue solo suerte? | Pendiente |
 | 07 Allocator | ¿Cuánto dinero? | Pendiente |
@@ -74,10 +74,18 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - El Scout mide solo los primeros 24 meses de cada dato (precios hasta 2022-08-18, funding hasta 2025-05-11). Las revisiones del Tester deben empezar después de esas fechas.
 - El Judge cuenta como probadas todas las reglas de `ideas.md` y de `ideas_descartadas.md`.
 
+## Tamaño (página 04)
+
+- `python -m mesa.regime` escribe `mesa/reports/regime.csv` (una fila por moneda y día) y `regime.html`. Los límites están en `mesa/regime/config.json`.
+- Usar la fila de un día solo desde su `vale_desde`.
+- Con `precio_aprobado` = 0 se repite el tamaño anterior; no significa que el día haya sido tranquilo.
+
 ## Pendientes
+
+- **Límites de las etiquetas.** Con 10% y 20%, casi todos los días de BTC y ETH salen «agitado» y la etiqueta no distingue nada. La persona dueña decide si se cambian; el tamaño no depende de ellas.
 
 - **Regla de funding.** Requiere comprar la moneda al contado además de vender el futuro. Confirmar que Hyperliquid y su testnet lo permiten para BTC y ETH antes de la página 09.
 
 - **Guardar los datos entre corridas.** La guía pide que cada corrida nocturna suba sus archivos a `main`, pero los precios no pueden ir a un repositorio público. Resolver antes de la página 10.
-- **Mínimos por orden.** Con US$1.000 las posiciones son pequeñas. Medir el mínimo de Hyperliquid antes de la página 07, y si una orden no lo alcanza, no operar: nunca subir el riesgo para llegar.
+- **Mínimos por orden.** Con US$1.000 las posiciones son pequeñas. Varias fuentes de terceros indican un mínimo de US$10 por orden en Hyperliquid; confirmarlo en la testnet antes de la página 07, y si una orden no lo alcanza, no operar: nunca subir el riesgo para llegar.
 - **Red.** No rodear bloqueos de red o de ubicación con proxies, VPN ni espejos.
