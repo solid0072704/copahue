@@ -1,0 +1,151 @@
+linea_trials,regla,version,tipo,veredicto,motivo
+2,funding,da90f27edb,revision,ANULADA,error: funding apalancaba
+3,funding,da90f27edb,tramo,ANULADA,error: funding apalancaba
+4,funding,da90f27edb,tramo,ANULADA,error: funding apalancaba
+5,funding,da90f27edb,tramo,ANULADA,error: funding apalancaba
+6,funding,da90f27edb,segunda revision,ANULADA,error: funding apalancaba
+7,funding,da90f27edb,sensibilidad: con dias bloqueados,ANULADA,error: funding apalancaba
+8,funding,da90f27edb,sensibilidad: efectivo 0%,ANULADA,error: funding apalancaba
+9,comprar y mantener,-,referencia de funding,ANULADA,error: funding apalancaba
+10,momentum semanal,dfa3e76854,revision,ANULADA,error: funding apalancaba
+11,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+12,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+13,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+14,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+15,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+16,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+17,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+18,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+19,momentum semanal,dfa3e76854,tramo,ANULADA,error: funding apalancaba
+20,momentum semanal,dfa3e76854,segunda revision,ANULADA,error: funding apalancaba
+21,momentum semanal,dfa3e76854,sensibilidad: con dias bloqueados,ANULADA,error: funding apalancaba
+22,momentum semanal,dfa3e76854,sensibilidad: efectivo 0%,ANULADA,error: funding apalancaba
+23,comprar y mantener,-,referencia de momentum semanal,ANULADA,error: funding apalancaba
+24,pares,e27a233c78,revision,ANULADA,error: funding apalancaba
+25,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+26,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+27,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+28,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+29,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+30,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+31,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+32,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+33,pares,e27a233c78,tramo,ANULADA,error: funding apalancaba
+34,pares,e27a233c78,segunda revision,ANULADA,error: funding apalancaba
+35,pares,e27a233c78,sensibilidad: con dias bloqueados,ANULADA,error: funding apalancaba
+36,pares,e27a233c78,sensibilidad: efectivo 0%,ANULADA,error: funding apalancaba
+37,comprar y mantener,-,referencia de pares,ANULADA,error: funding apalancaba
+38,tendencia,89f33e0e5f,revision,ANULADA,error: funding apalancaba
+39,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+40,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+41,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+42,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+43,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+44,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+45,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+46,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+47,tendencia,89f33e0e5f,tramo,ANULADA,error: funding apalancaba
+48,tendencia,89f33e0e5f,segunda revision,ANULADA,error: funding apalancaba
+49,tendencia,89f33e0e5f,sensibilidad: con dias bloqueados,ANULADA,error: funding apalancaba
+50,tendencia,89f33e0e5f,sensibilidad: efectivo 0%,ANULADA,error: funding apalancaba
+51,comprar y mantener,-,referencia de tendencia,ANULADA,error: funding apalancaba
+52,funding,da90f27edb,revision,ANULADA,error: stop movil
+53,funding,da90f27edb,tramo,ANULADA,error: stop movil
+54,funding,da90f27edb,tramo,ANULADA,error: stop movil
+55,funding,da90f27edb,tramo,ANULADA,error: stop movil
+56,funding,da90f27edb,segunda revision,ANULADA,error: stop movil
+57,funding,da90f27edb,sensibilidad: con dias bloqueados,ANULADA,error: stop movil
+58,funding,da90f27edb,sensibilidad: efectivo 0%,ANULADA,error: stop movil
+59,comprar y mantener,-,referencia de funding,ANULADA,error: stop movil
+60,momentum semanal,dfa3e76854,revision,ANULADA,error: stop movil
+61,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+62,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+63,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+64,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+65,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+66,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+67,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+68,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+69,momentum semanal,dfa3e76854,tramo,ANULADA,error: stop movil
+70,momentum semanal,dfa3e76854,segunda revision,ANULADA,error: stop movil
+71,momentum semanal,dfa3e76854,sensibilidad: con dias bloqueados,ANULADA,error: stop movil
+72,momentum semanal,dfa3e76854,sensibilidad: efectivo 0%,ANULADA,error: stop movil
+73,comprar y mantener,-,referencia de momentum semanal,ANULADA,error: stop movil
+74,pares,e27a233c78,revision,ANULADA,error: stop movil
+75,pares,e27a233c78,tramo,ANULADA,error: stop movil
+76,pares,e27a233c78,tramo,ANULADA,error: stop movil
+77,pares,e27a233c78,tramo,ANULADA,error: stop movil
+78,pares,e27a233c78,tramo,ANULADA,error: stop movil
+79,pares,e27a233c78,tramo,ANULADA,error: stop movil
+80,pares,e27a233c78,tramo,ANULADA,error: stop movil
+81,pares,e27a233c78,tramo,ANULADA,error: stop movil
+82,pares,e27a233c78,tramo,ANULADA,error: stop movil
+83,pares,e27a233c78,tramo,ANULADA,error: stop movil
+84,pares,e27a233c78,segunda revision,ANULADA,error: stop movil
+85,pares,e27a233c78,sensibilidad: con dias bloqueados,ANULADA,error: stop movil
+86,pares,e27a233c78,sensibilidad: efectivo 0%,ANULADA,error: stop movil
+87,comprar y mantener,-,referencia de pares,ANULADA,error: stop movil
+88,tendencia,89f33e0e5f,revision,ANULADA,error: stop movil
+89,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+90,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+91,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+92,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+93,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+94,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+95,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+96,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+97,tendencia,89f33e0e5f,tramo,ANULADA,error: stop movil
+98,tendencia,89f33e0e5f,segunda revision,ANULADA,error: stop movil
+99,tendencia,89f33e0e5f,sensibilidad: con dias bloqueados,ANULADA,error: stop movil
+100,tendencia,89f33e0e5f,sensibilidad: efectivo 0%,ANULADA,error: stop movil
+101,comprar y mantener,-,referencia de tendencia,ANULADA,error: stop movil
+102,funding,da90f27edb,revision,RECHAZADA,"t de -0.63, bajo la marca de 3.00; Sharpe de -0.52, no supera el -0.07 de comprar y mantener; 16 operaciones, menos de 100"
+103,funding,da90f27edb,tramo,RECHAZADA,"t de -0.63, bajo la marca de 3.00; Sharpe de -0.52, no supera el -0.07 de comprar y mantener; 16 operaciones, menos de 100"
+104,funding,da90f27edb,tramo,RECHAZADA,"t de -0.63, bajo la marca de 3.00; Sharpe de -0.52, no supera el -0.07 de comprar y mantener; 16 operaciones, menos de 100"
+105,funding,da90f27edb,tramo,RECHAZADA,"t de -0.63, bajo la marca de 3.00; Sharpe de -0.52, no supera el -0.07 de comprar y mantener; 16 operaciones, menos de 100"
+106,funding,da90f27edb,segunda revision,RECHAZADA,"t de -0.63, bajo la marca de 3.00; Sharpe de -0.52, no supera el -0.07 de comprar y mantener; 16 operaciones, menos de 100"
+107,funding,da90f27edb,sensibilidad: con dias bloqueados,RECHAZADA,"t de -0.63, bajo la marca de 3.00; Sharpe de -0.52, no supera el -0.07 de comprar y mantener; 16 operaciones, menos de 100"
+108,funding,da90f27edb,sensibilidad: efectivo 0%,RECHAZADA,"t de -0.63, bajo la marca de 3.00; Sharpe de -0.52, no supera el -0.07 de comprar y mantener; 16 operaciones, menos de 100"
+109,comprar y mantener,-,referencia de funding,REFERENCIA,no es una regla
+110,momentum semanal,dfa3e76854,revision,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+111,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+112,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+113,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+114,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+115,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+116,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+117,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+118,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+119,momentum semanal,dfa3e76854,tramo,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+120,momentum semanal,dfa3e76854,segunda revision,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+121,momentum semanal,dfa3e76854,sensibilidad: con dias bloqueados,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+122,momentum semanal,dfa3e76854,sensibilidad: efectivo 0%,RECHAZADA,"t de 0.32, bajo la marca de 3.00; Sharpe de 0.16, no supera el 0.58 de comprar y mantener; no gana en ambas mitades (+34.2% y -19.6%)"
+123,comprar y mantener,-,referencia de momentum semanal,REFERENCIA,no es una regla
+124,pares,e27a233c78,revision,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+125,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+126,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+127,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+128,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+129,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+130,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+131,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+132,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+133,pares,e27a233c78,tramo,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+134,pares,e27a233c78,segunda revision,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+135,pares,e27a233c78,sensibilidad: con dias bloqueados,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+136,pares,e27a233c78,sensibilidad: efectivo 0%,RECHAZADA,"t de -0.65, bajo la marca de 3.00; Sharpe de -0.32, no supera el 0.58 de comprar y mantener; 2 operaciones, menos de 100; no gana en ambas mitades (-10.5% y -22.4%)"
+137,comprar y mantener,-,referencia de pares,REFERENCIA,no es una regla
+138,tendencia,89f33e0e5f,revision,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+139,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+140,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+141,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+142,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+143,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+144,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+145,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+146,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+147,tendencia,89f33e0e5f,tramo,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+148,tendencia,89f33e0e5f,segunda revision,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+149,tendencia,89f33e0e5f,sensibilidad: con dias bloqueados,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+150,tendencia,89f33e0e5f,sensibilidad: efectivo 0%,RECHAZADA,"t de 0.14, bajo la marca de 3.00; Sharpe de 0.07, no supera el 0.58 de comprar y mantener; 15 operaciones, menos de 100; no gana en ambas mitades (+2.6% y -14.0%)"
+151,comprar y mantener,-,referencia de tendencia,REFERENCIA,no es una regla

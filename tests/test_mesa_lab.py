@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from mesa.judge.juzgar import mira_el_futuro
 from mesa.lab import __main__ as lab, motor
 from mesa.lab.motor import Pierna, Regla, correr, medir, sumar
 from mesa.lab.strategies import funding, momentum_semanal, pares, tendencia
@@ -125,22 +126,12 @@ def test_coincide_con_el_filtro_del_scout(semilla):
         assert [o.bruto for o in obtenidas] == pytest.approx([o.bruto for o in esperadas])
 
 
-@pytest.mark.parametrize("semilla", range(3))
-def test_ninguna_regla_mira_el_futuro(semilla):
-    """Cambiar los precios posteriores a un día no puede cambiar lo ocurrido hasta ese día."""
-    corte, r = 1100, random.Random(semilla)
-    p = {"BTC": azar(semilla), "ETH": azar(semilla + 9)}
-    f = {m: {d(i): r.gauss(.0002, .0004) for i in range(1500)} for m in p}
-
-    def alterar(datos):
-        return {m: {dia: ({k: x * 3 for k, x in v.items()} if isinstance(v, dict) else v * -5)
-                    if dia > d(corte) else v for dia, v in s.items()} for m, s in datos.items()}
-    antes = lab.Datos(p, p, f)
-    despues = lab.Datos(alterar(p), alterar(p), alterar(f))
-    for modulo in (funding, momentum_semanal, tendencia, pares):
-        x, y = (lab.probar(modulo.reglas(q), d(400), d(1499), CONFIG) for q in (antes, despues))
-        hasta = [dia for dia in x.retornos if dia <= d(corte)]
-        assert [x.retornos[k] for k in hasta] == [y.retornos[k] for k in hasta]
+@pytest.mark.parametrize("modulo", [funding, momentum_semanal, tendencia, pares])
+def test_ninguna_regla_mira_el_futuro(modulo):
+    r = random.Random(3)
+    p = {"BTC": azar(3, 900), "ETH": azar(12, 900)}
+    f = {m: {d(i): r.gauss(.0002, .0004) for i in range(900)} for m in p}
+    assert not mira_el_futuro(modulo, lab.Datos(p, p, f), d(400), d(899), CONFIG)
 
 
 def test_funding_cobra_y_descuenta_cuatro_lados():

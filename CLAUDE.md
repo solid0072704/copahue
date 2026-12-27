@@ -31,8 +31,8 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | 02 Data | ¿Es real este precio? | Aprobada |
 | 03 Scout | ¿Hay una idea aquí? | Aprobada |
 | 04 Regime | ¿El mercado está en calma o agitado? | Aprobada |
-| 05 Tester | ¿Funcionó antes? | Escrita, espera OK |
-| 06 Judge | ¿O fue solo suerte? | Pendiente |
+| 05 Tester | ¿Funcionó antes? | Aprobada |
+| 06 Judge | ¿O fue solo suerte? | Escrita, espera OK |
 | 07 Allocator | ¿Cuánto dinero? | Pendiente |
 | 08 Guard | ¿Es segura esta orden? | Pendiente |
 | 09 Execution | ¿Cuánto costará? | Pendiente |
@@ -88,6 +88,13 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - `version` identifica el archivo de la regla: si cambia, es una regla nueva. Ignorar las filas cuyo `motor` empieza con «error»: son de un simulador con fallas ya corregidas.
 - El Sharpe descuenta lo que habría rendido el efectivo mientras hay una posición abierta: 4% anual, un supuesto en `mesa/lab/config.json`.
 - Las reglas se prueban con tamaño completo, sin el ajuste del Regime.
+
+## Veredictos (página 06)
+
+- `python -m mesa.judge` rehace todo desde `mesa/data/crudo/` y muestra los veredictos. El agente `judge` no escribe: el Chief guarda con `--guardar`, que genera `mesa/reports/veredictos.csv` y `winners.csv`.
+- Solo se opera lo que está en `winners.csv`. Si está vacío, todo queda en efectivo.
+- Reglas contadas al 2026-12-27: 7 (4 en `trials.csv` y 3 en `ideas_descartadas.md`). Cada regla nueva o cambiada suma una, también las versiones corregidas.
+- La marca de t, las 100 operaciones y los demás criterios no se bajan.
 
 ## Pendientes
 
