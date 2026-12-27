@@ -1,0 +1,9 @@
+{
+  "activos": [
+    {"moneda": "BTC", "coingecko": "bitcoin", "coinmetrics": "btc", "baja": null},
+    {"moneda": "ETH", "coingecko": "ethereum", "coinmetrics": "eth", "baja": null}
+  ],
+  "diferencia_maxima": 0.005,
+  "puntaje_atipico_maximo": 3.5,
+  "ventana_atipico": 5
+}

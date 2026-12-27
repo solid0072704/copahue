@@ -10,3 +10,7 @@ __pycache__/
 .pytest_cache/
 # Índices locales de grok.py
 storage_vectorial/
+# Mesa de trading: precios descargados (licencias de terceros; se regeneran con python -m mesa.data)
+mesa/data/crudo/
+mesa/data/clean/
+mesa/data/blocked/

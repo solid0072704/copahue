@@ -15,7 +15,7 @@ La persona dueña decide; no programa, así que hay que explicarle todo en lengu
 |---|---|
 | Mercados | BTC y ETH |
 | Plazo | Una decisión al día, con el cierre diario UTC |
-| Exchange | Binance Futures, solo testnet al principio (ver «Pendientes») |
+| Exchange | Hyperliquid, solo testnet al principio (reemplazó a Binance, que bloquea el entorno en la nube) |
 | Cuenta en papel | US$1.000 |
 | Pérdida máxima por operación | 0,5% de la cuenta (US$5) al tocar el stop |
 
@@ -27,8 +27,8 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 
 | Página | Pregunta que responde | Estado |
 |---|---|---|
-| 01 Chief | ¿Qué necesita decisión hoy? | Escrita, espera OK |
-| 02 Data | ¿Es real este precio? | Pendiente |
+| 01 Chief | ¿Qué necesita decisión hoy? | Aprobada |
+| 02 Data | ¿Es real este precio? | Escrita, espera OK |
 | 03 Scout | ¿Hay una idea aquí? | Pendiente |
 | 04 Regime | ¿El mercado está en calma o agitado? | Pendiente |
 | 05 Tester | ¿Funcionó antes? | Pendiente |
@@ -60,7 +60,16 @@ Nunca:
 
 Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló, la ganancia o pérdida, y una sola pregunta para la persona dueña.
 
+## Datos (página 02)
+
+- Actualizar con `python -m mesa.data`; el resumen queda en `mesa/reports/data.md`. Pruebas: `python -m pytest tests/test_mesa_datos.py`.
+- Los demás agentes leen solo `mesa/data/clean/`. Ahí faltan los días bloqueados: tratarlos como huecos, nunca rellenarlos, y no calcular un «retorno diario» a través de un hueco.
+- Los días bloqueados se concentran en los días más violentos. El Tester debe medir cuánto cambia cada resultado por esa ausencia.
+- Las filas con `con_operaciones` = 0 son anteriores al mercado propio de Hyperliquid: el precio es de referencia y el volumen no sirve.
+- Los precios descargados no se suben a git: el repositorio es público y las licencias de las fuentes limitan redistribuirlos.
+
 ## Pendientes
 
-- **Acceso a Binance.** El 2026-12-27, `fapi.binance.com` respondió 451 (ubicación restringida) desde el entorno en la nube. No rodear ese bloqueo con proxies, VPN ni espejos. `testnet.binancefuture.com` no está permitido en la red del entorno, así que no se sabe si respondería. CoinGecko sí respondió. La persona dueña debe decidir la fuente de precios y el exchange antes de la página 02.
-- **Mínimos por orden.** Con US$1.000 las posiciones son pequeñas. Medir el mínimo del exchange elegido antes de la página 07, y si una orden no lo alcanza, no operar: nunca subir el riesgo para llegar.
+- **Guardar los datos entre corridas.** La guía pide que cada corrida nocturna suba sus archivos a `main`, pero los precios no pueden ir a un repositorio público. Resolver antes de la página 10.
+- **Mínimos por orden.** Con US$1.000 las posiciones son pequeñas. Medir el mínimo de Hyperliquid antes de la página 07, y si una orden no lo alcanza, no operar: nunca subir el riesgo para llegar.
+- **Red.** No rodear bloqueos de red o de ubicación con proxies, VPN ni espejos.
