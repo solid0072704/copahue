@@ -1,0 +1,10 @@
+{
+  "riesgo_por_operacion": 0.005,
+  "perdida_diaria": 0.02,
+  "caida_mitad": 0.05,
+  "caida_cuarto": 0.10,
+  "caida_parar": 0.15,
+  "riesgo_abierto_total": 0.03,
+  "segundos_precio": 60,
+  "exposicion_total": 1.0
+}

@@ -33,8 +33,8 @@ La guía tiene 10 páginas. Se construye una a la vez, y al terminar cada una ha
 | 04 Regime | ¿El mercado está en calma o agitado? | Aprobada |
 | 05 Tester | ¿Funcionó antes? | Aprobada |
 | 06 Judge | ¿O fue solo suerte? | Aprobada |
-| 07 Allocator | ¿Cuánto dinero? | Escrita, espera OK |
-| 08 Guard | ¿Es segura esta orden? | Pendiente |
+| 07 Allocator | ¿Cuánto dinero? | Aprobada |
+| 08 Guard | ¿Es segura esta orden? | Escrita, espera OK |
 | 09 Execution | ¿Cuánto costará? | Pendiente |
 | 10 Auditor | ¿Sigue funcionando? | Pendiente |
 
@@ -111,11 +111,20 @@ Una página en `mesa/reports/brief.md`, a las 07:30: qué se probó, qué falló
 - Las correlaciones se recalculan en cada corrida: correrlo al menos una vez por semana.
 - Al 2026-12-27 no hay reglas aprobadas: 100% en efectivo.
 
-## Pendientes
+## Guard (página 08)
 
+- `mesa/risk/` es código simple, sin IA. El motor de órdenes pide permiso con `mesa.risk.guard.autorizar`; si la respuesta no es `aprobada`, la orden no sale. Cada decisión queda en `mesa/reports/guard.csv`.
+- Los límites están en `mesa/risk/limites.json`. Solo la persona dueña los cambia, y nunca después de una buena racha.
+- `python -m mesa.risk` rompe cada revisión a propósito y escribe `mesa/reports/guard_pruebas.md`. Pruebas: `tests/test_mesa_risk.py`.
+- Si existe `mesa/KILL`, no sale ninguna orden, tampoco para cerrar. El Guard lo crea al caer 15% desde el máximo. Solo la persona dueña decide borrarlo.
+- Una orden que solo cierra o reduce una posición pasa aunque haya pérdida del día o caída, pero no con KILL ni con datos viejos.
+- El motor debe incluir en `posiciones` las órdenes enviadas y aún no ejecutadas, y verificar `mesa.risk.huella.intacta()` al partir.
+- Falta, con el OK de la persona dueña: sellar la huella (`python -m mesa.risk --sellar`) y bloquear la edición de `mesa/risk/` y `mesa/risk.sha256`, y la lectura de `.env`, en `.claude/settings.json`.
+
+## Pendientes
 
 - **Regla de funding.** Requiere comprar la moneda al contado además de vender el futuro. Confirmar que Hyperliquid y su testnet lo permiten para BTC y ETH antes de la página 09.
 
 - **Guardar los datos entre corridas.** La guía pide que cada corrida nocturna suba sus archivos a `main`, pero los precios no pueden ir a un repositorio público. Resolver antes de la página 10.
-- **Mínimos por orden.** Con US$1.000 las posiciones son pequeñas. Varias fuentes de terceros indican un mínimo de US$10 por orden en Hyperliquid; confirmarlo en la testnet antes de la página 07, y si una orden no lo alcanza, no operar: nunca subir el riesgo para llegar.
+- **Mínimos por orden.** Con US$1.000 las posiciones son pequeñas. Varias fuentes de terceros indican un mínimo de US$10 por orden en Hyperliquid; confirmarlo en la testnet antes de la primera orden de la página 09, y si una orden no lo alcanza, no operar: nunca subir el riesgo para llegar.
 - **Red.** No rodear bloqueos de red o de ubicación con proxies, VPN ni espejos.
